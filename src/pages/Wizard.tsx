@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, CircleHelp, FileBarChart, Lock, MessageSquareText, Sparkles, TriangleAlert } from "lucide-react";
 import { store } from "../lib/store";
-import { saveAssessment } from "../lib/assessments";
+import { mergeAssessment, saveAssessment } from "../lib/assessments";
 import { callSkill } from "../lib/llm";
 import { assessmentForLlm } from "../lib/snapshot";
 import { useToast } from "../context/toast";
@@ -118,10 +118,13 @@ export default function Wizard() {
   const [suggestions, setSuggestions] = useState<Record<string, Suggestion>>({});
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pending = useRef<Assessment | null>(null);
+  // Última versão conhecida do banco: base para salvar só o que esta pessoa mudou.
+  const base = useRef<Assessment | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     store.get("assessments", id!).then((row) => {
+      base.current = row;
       setA(row);
       setLoading(false);
     });
@@ -133,7 +136,20 @@ export default function Wizard() {
     pending.current = null;
     setSaveState("saving");
     try {
-      await saveAssessment(next);
+      // Outras pessoas podem estar respondendo outras seções: mescla com a versão atual.
+      let toSave = next;
+      const b = base.current;
+      if (b) {
+        const latest = await store.get("assessments", next.id).catch(() => null);
+        if (latest) toSave = mergeAssessment(b, next, latest);
+      }
+      await saveAssessment(toSave);
+      base.current = toSave;
+      // Sem edição nova no meio do caminho, a tela passa a mostrar também o que os colegas responderam.
+      if (!pending.current && aRef.current === next) {
+        aRef.current = toSave;
+        setA(toSave);
+      }
       setSaveState("saved");
     } catch (e) {
       setSaveState("error");

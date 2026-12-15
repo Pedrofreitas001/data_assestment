@@ -33,3 +33,26 @@ export async function saveAssessment(a: Assessment): Promise<Assessment> {
     level: s.band?.level ?? null,
   });
 }
+
+const SHARED_FIELDS = ["title", "scope", "respondent", "status", "context", "report_notes", "ai_insights"] as const;
+const same = (x: unknown, y: unknown) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null);
+
+/** Aplica sobre `latest` (versão atual do banco) só o que mudou de `base` para `local`.
+ *  Permite que pessoas diferentes respondam seções diferentes ao mesmo tempo sem
+ *  apagar as respostas umas das outras. */
+export function mergeAssessment(base: Assessment, local: Assessment, latest: Assessment): Assessment {
+  const out: Assessment = { ...latest, id: local.id };
+  for (const f of SHARED_FIELDS) if (!same(base[f], local[f])) (out as unknown as Record<string, unknown>)[f] = local[f];
+  for (const field of ["answers", "evidence"] as const) {
+    const b = (base[field] || {}) as Record<string, unknown>;
+    const l = (local[field] || {}) as Record<string, unknown>;
+    const merged: Record<string, unknown> = { ...((latest[field] || {}) as Record<string, unknown>) };
+    for (const k of new Set([...Object.keys(b), ...Object.keys(l)])) {
+      if (same(b[k], l[k])) continue;
+      if (k in l) merged[k] = l[k];
+      else delete merged[k];
+    }
+    (out as unknown as Record<string, unknown>)[field] = merged;
+  }
+  return out;
+}

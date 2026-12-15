@@ -122,33 +122,33 @@ sup { font-size: 55%; font-weight: 600; opacity: .7; margin-left: .4mm; }
 .tile h3 { font-size: 15pt; line-height: 1.15; margin: 1.5mm 0 2mm; letter-spacing: -0.02em; }
 .tile p { font-size: 9.6pt; line-height: 1.5; color: var(--ink2); }
 
-/* 5 · produto */
-.p5 h2 { font-size: 44pt; line-height: .98; margin: 6mm 0 3mm; }
-.p5 .sub { font-size: 12pt; color: #b8b8c8; max-width: 140mm; line-height: 1.5; }
-.collage { position: relative; height: 150mm; margin-top: 10mm; }
-.collage .a { position: absolute; left: 0; top: 0; width: 140mm; transform: rotate(-2.5deg); }
-.collage .b { position: absolute; right: 2mm; top: 50mm; width: 108mm; transform: rotate(3deg); }
-.collage .c { position: absolute; left: 14mm; top: 92mm; width: 96mm; transform: rotate(-1deg); }
-.caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; position: absolute; left: 16mm; right: 16mm; bottom: 18mm; }
-.cap { border-top: 1px solid rgba(255,255,255,.18); padding-top: 3mm; }
-.cap b { display: block; font-family: "Plus Jakarta Sans"; font-size: 11.5pt; margin-bottom: 1mm; }
+/* 5 · produto: uma tela grande + duas menores, cada uma com a sua legenda */
+.p5 h2 { font-size: 40pt; line-height: .98; margin: 6mm 0 3mm; }
+.p5 .sub { font-size: 11.5pt; color: #b8b8c8; max-width: 150mm; line-height: 1.5; }
+.p5 .main { margin-top: 8mm; }
+.p5 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin-top: 7mm; }
+.cap { margin-top: 3.5mm; }
+.cap .n { font-family: "Plus Jakarta Sans"; font-weight: 800; font-size: 9pt; letter-spacing: .12em; color: #7d8dff; }
+.cap b { display: block; font-family: "Plus Jakarta Sans"; font-size: 12pt; margin: .5mm 0 1mm; }
 .cap span { font-size: 9pt; color: #a9a9bb; line-height: 1.45; }
 
-/* 6 · priorização */
-.p6 h2 { font-size: 38pt; line-height: 1; margin: 6mm 0 6mm; max-width: 175mm; }
-.p6 .lead { font-size: 12pt; line-height: 1.55; color: var(--ink2); max-width: 165mm; }
-.p6 .pic { margin: 9mm 0 0; }
-.quads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 10mm; }
-.q { border-radius: 3mm; padding: 3.5mm 4mm; background: #fff; }
-.q b { display: block; font-family: "Plus Jakarta Sans"; font-size: 11pt; }
-.q span { font-size: 8.6pt; color: var(--ink2); }
+/* 6 · priorização: gráfico inteiro + legenda dos quadrantes ao lado + tabela embaixo */
+.p6 h2 { font-size: 32pt; line-height: 1.02; margin: 6mm 0 4mm; max-width: 178mm; }
+.p6 .lead { font-size: 11.5pt; line-height: 1.55; color: var(--ink2); max-width: 170mm; }
+.p6 .viz { display: grid; grid-template-columns: 1fr 46mm; gap: 6mm; margin-top: 8mm; align-items: stretch; }
+.p6 .legend { display: grid; grid-template-rows: repeat(4, 1fr); gap: 3mm; }
+.q { border-radius: 3mm; padding: 3.5mm 4mm; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+.q b { display: block; font-family: "Plus Jakarta Sans"; font-size: 11.5pt; }
+.q span { font-size: 8.8pt; color: var(--ink2); line-height: 1.4; margin-top: .8mm; }
 .q.hot { background: var(--night); color: #fff; } .q.hot span { color: #c4c4d2; }
-.money { margin-top: 8mm; display: grid; grid-template-columns: 52mm 1fr; gap: 6mm; align-items: center; }
-.money h3 { font-size: 20pt; line-height: 1.05; }
+.p6 .decide { margin-top: 5mm; border-left: 3px solid #3a55ff; padding: 1mm 0 1mm 4mm; font-size: 10.5pt; color: var(--ink2); line-height: 1.5; }
+.p6 .decide b { color: var(--ink); }
+.money { margin-top: 8mm; display: grid; grid-template-columns: 50mm 1fr; gap: 7mm; align-items: start; border-top: 2px solid var(--ink); padding-top: 5mm; }
+.money h3 { font-size: 19pt; line-height: 1.05; margin-top: 1mm; }
 .money table { width: 100%; border-collapse: collapse; font-size: 10pt; }
-.money th { text-align: right; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #6b6b75; padding: 1.5mm 2mm; border-bottom: 2px solid var(--ink); font-weight: 700; }
+.money th { text-align: right; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #6b6b75; padding: 1.4mm 2mm; border-bottom: 1px solid #bdbdb6; font-weight: 700; }
 .money th:first-child, .money td:first-child { text-align: left; }
-.money td { padding: 2mm; border-bottom: 1px solid #d6d6cf; text-align: right; font-variant-numeric: tabular-nums; }
+.money td { padding: 1.8mm 2mm; border-bottom: 1px solid #d6d6cf; text-align: right; font-variant-numeric: tabular-nums; }
 .money .note { font-size: 8pt; color: #75757f; margin-top: 2mm; }
 
 /* 7 · jornada + CTA */
@@ -213,21 +213,19 @@ sup { font-size: 55%; font-weight: 600; opacity: .7; margin-left: .4mm; }
 </section>
 
 <section class="pg dark p5">
-  <div class="blob" style="width:160mm;height:160mm;background:radial-gradient(circle at center, #2f6bff 0%, #2f6bff99 25%, transparent 68%);left:-70mm;top:70mm;opacity:.35"></div>
+  <div class="blob" style="width:160mm;height:160mm;background:radial-gradient(circle at center, #2f6bff 0%, #2f6bff99 25%, transparent 68%);left:-70mm;top:60mm;opacity:.35"></div>
   <div style="position:relative">
     <div class="kick">O produto</div>
     <h2>Simples para quem <span class="grad-text">responde.</span><br/>Claro para quem decide.</h2>
     <p class="sub">Perguntas objetivas com exemplos do setor, um assistente que conversa e explica, e um relatório que já sai com o plano.</p>
-    <div class="collage">
-      <div class="a frame">${shot("09-plano")}</div>
-      <div class="b frame">${shot("05-perguntas")}</div>
-      <div class="c frame">${shot("19-tour", { side: true })}</div>
+    <div class="main">
+      <div class="frame">${shot("09-plano", { ratio: "1668 / 790" })}</div>
+      <div class="cap"><div class="n">01</div><b>Relatório com o plano pronto</b><span>Nível de maturidade, o que o limita, leitura executiva e cada próximo passo com o porquê, o responsável e o prazo.</span></div>
     </div>
-  </div>
-  <div class="caps">
-    <div class="cap"><b>Relatório com plano</b><span>Nível, o que limita, leitura executiva e próximos passos em cartões.</span></div>
-    <div class="cap"><b>Perguntas que qualquer um responde</b><span>Quatro níveis, “Não sei” vale, e o assistente pode entrevistar.</span></div>
-    <div class="cap"><b>Tour guiado</b><span>Cada tela se explica sozinha. Autonomia desde o primeiro acesso.</span></div>
+    <div class="pair">
+      <div><div class="frame">${shot("05-perguntas", { ratio: "1668 / 990" })}</div><div class="cap"><div class="n">02</div><b>Perguntas que qualquer gestor responde</b><span>Quatro níveis, exemplos do setor, “Não sei” vale — e o assistente pode entrevistar.</span></div></div>
+      <div><div class="frame">${shot("19-tour", { side: true, ratio: "2040 / 1210" })}</div><div class="cap"><div class="n">03</div><b>Tour guiado em cada tela</b><span>A tela se explica sozinha: autonomia desde o primeiro acesso.</span></div></div>
+    </div>
   </div>
   <div class="pno">05</div>
 </section>
@@ -236,17 +234,20 @@ sup { font-size: 55%; font-weight: 600; opacity: .7; margin-left: .4mm; }
   <div class="kick">Priorização</div>
   <h2>A área mais atrasada nem sempre é a que traz <span class="grad-text">mais resultado.</span></h2>
   <p class="lead">Logística pode estar pior, mas o comercial ter mais reflexo na receita. O app junta a visão técnica do diagnóstico com a visão de negócio da diretoria — e mostra onde o dado vira dinheiro primeiro.</p>
-  <div class="pic frame">${shot("15-ordem", { ratio: "1668 / 820" })}</div>
-  <div class="quads">
-    <div class="q hot"><b>Atacar já</b><span>Muito ganho, pouco esforço</span></div>
-    <div class="q"><b>Preparar</b><span>Muito ganho, mais esforço</span></div>
-    <div class="q"><b>Ganho rápido</b><span>Menos ganho, pouco esforço</span></div>
-    <div class="q"><b>Depois</b><span>Menos ganho, mais esforço</span></div>
+  <div class="viz">
+    <div class="frame">${shot("14-priorizacao")}</div>
+    <div class="legend">
+      <div class="q hot"><b>Atacar já</b><span>Muito ganho, pouco esforço</span></div>
+      <div class="q"><b>Preparar</b><span>Muito ganho, mais esforço</span></div>
+      <div class="q"><b>Ganho rápido</b><span>Menos ganho, pouco esforço</span></div>
+      <div class="q"><b>Depois</b><span>Menos ganho, mais esforço</span></div>
+    </div>
   </div>
+  <p class="decide"><b>A palavra final é da diretoria.</b> O app sugere a ordem pelo ganho estimado; a diretoria reordena por qualquer motivo e registra o porquê.</p>
   <div class="money">
     <div><div class="kick" style="margin-bottom:2mm">Ordem de grandeza</div><h3>Quanto vale 1% da receita?</h3></div>
     <div>
-      <table><thead><tr><th>Receita anual</th>${PCT.map((x) => `<th>${(x * 100).toLocaleString("pt-BR")}%</th>`).join("")}</tr></thead>
+      <table><thead><tr><th>Receita anual</th>${PCT.map((x) => `<th>${(x * 100).toLocaleString("pt-BR")}% da receita</th>`).join("")}</tr></thead>
       <tbody>${REV.map((v) => `<tr><td><b>${brl(v)}</b></td>${PCT.map((x) => `<td>${brl(v * x)}</td>`).join("")}</tr>`).join("")}</tbody></table>
       <div class="note">O prêmio se dados melhores ajudarem a recuperar de 0,5% a 2% da receita. Exercício, não promessa.</div>
     </div>
