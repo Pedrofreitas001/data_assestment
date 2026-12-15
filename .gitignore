@@ -8,3 +8,5 @@ dist
 .DS_Store
 *.tsbuildinfo
 docs/guia/guia.html
+docs/onboarding/onboarding.html
+docs/marketing/marketing.html

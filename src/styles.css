@@ -107,7 +107,7 @@ a { color: inherit; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; background: #262624; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 600; flex-shrink: 0; }
 .side-user { min-width: 0; flex: 1; }
 .side-user .n { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.side-user .r { font-size: 11px; color: var(--side-ink-2); text-transform: capitalize; }
+.side-user .r { font-size: 11px; color: var(--side-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .side-btn { background: none; border: none; color: var(--side-ink-2); cursor: pointer; padding: 6px; border-radius: 6px; display: grid; place-items: center; }
 .side-btn:hover { color: #fff; background: #1b1b1a; }
 .demo-tag { margin: 0 4px; font-size: 11px; line-height: 1.45; color: var(--side-ink-2); border: 1px dashed #3a3a37; border-radius: var(--r-sm); padding: 8px 10px; }
@@ -1333,3 +1333,8 @@ html { scroll-behavior: smooth; }
 .tour-btn.ghost { background: transparent; color: var(--tour); border-color: transparent; }
 .tour-btn.ghost:hover { background: var(--tour-soft); }
 .tour-btn:disabled { opacity: .35; cursor: default; }
+
+/* Rodapé do menu: nome do usuário leva à tela Conta (trocar senha) */
+.side-account { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: inherit; text-decoration: none; border-radius: 8px; padding: 4px; margin: -4px; }
+.side-account:hover { background: rgba(255,255,255,.06); }
+.side-account.active .r { color: #fff; }
