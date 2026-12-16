@@ -50,7 +50,7 @@ const STEPS = [
       <ul><li><b>Não sei</b> também é resposta: vira um ponto a investigar.</li>
       <li><b>Explicar</b> chama o assistente; <b>Evidência / observação</b> registra a prova.</li>
       <li>Prefere conversar? <b>Responder conversando</b>: o assistente pergunta e marca as opções para você revisar.</li>
-      <li>Precisa de alguém? Essa pessoa entra no mesmo diagnóstico e responde só a parte dela; uma resposta não apaga a outra (página 4).</li></ul>`,
+      <li>Precisa de alguém? Essa pessoa entra no mesmo diagnóstico e responde só a parte dela; uma resposta não apaga a outra (páginas 4 e 5).</li></ul>`,
   },
   {
     t: "Revise e conclua",
@@ -152,6 +152,15 @@ table.map td:first-child { width: 32%; }
 .msg { background: var(--soft); border-left: 3px solid var(--blue); border-radius: 0 3mm 3mm 0; padding: 4mm 5mm; font-size: 9.8pt; color: var(--ink2); }
 .msg p { margin: 0 0 2mm; }
 .msg p:last-child { margin: 0; }
+.flow { display: grid; grid-template-columns: 1fr 6mm 1fr 6mm 1fr; align-items: stretch; gap: 2mm; margin-top: 6mm; }
+.fl { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; }
+.fl.blue { background: var(--blue-soft); border-color: #cfdcff; }
+.fl b { display: block; font-size: 11.5pt; }
+.fl p { margin: 1mm 0 0; }
+.flow .arrow { display: grid; place-items: center; color: var(--blue); font-weight: 800; font-size: 14pt; }
+.code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: .08em; background: #fff; border: 1px solid var(--line); border-radius: 1.5mm; padding: .3mm 1.5mm; color: var(--ink); white-space: nowrap; }
+.formshot { border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.07); }
+.formshot img { display: block; width: 100%; }
 
 /* cronograma */
 .time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
@@ -176,6 +185,7 @@ table.map td:first-child { width: 32%; }
       <span class="chip"><b>~40 min</b> de diagnóstico</span>
       <span class="chip"><b>~30 min</b> de priorização</span>
       <span class="chip">Uma pessoa responde · os outros só se precisar</span>
+      <span class="chip">Acesso por código · <b>1 minuto</b>, sem cadastro</span>
     </div>
   </div>
   <div class="foot"><span>Moulis Advisory</span><span>Piloto · empresas convidadas</span></div>
@@ -197,12 +207,12 @@ table.map td:first-child { width: 32%; }
     <div class="box"><div class="t">Alguém de uma área · se precisar</div><p class="small muted">Só quando o responsável não souber: 5 a 10 minutos, poucas perguntas.</p></div>
     <div class="box"><div class="t">Diretoria</div><p class="small muted">30 minutos na priorização: diz quanto cada área movimenta e decide a ordem de ataque.</p></div>
   </div>
-  <p class="small muted" style="margin-top:3mm">Ninguém precisa ser especialista em dados. As páginas 3 e 4 mostram como fazer com o mínimo de gente.</p>
+  <p class="small muted" style="margin-top:3mm">Ninguém precisa ser especialista em dados. As páginas 3 a 5 mostram como fazer com o mínimo de gente — e como qualquer pessoa entra em 1 minuto com o código de acesso da empresa.</p>
 
   <div class="sec">Antes de começar</div>
   <div class="grid2">
     <ul class="check">
-      <li><span>Acesso criado (código ou convite enviado pela consultoria).</span></li>
+      <li><span>O link com o código de acesso da empresa em mãos (enviado pela consultoria).</span></li>
       <li><span>Uma hora reservada na agenda para a primeira rodada (dá para fazer em mais de uma vez).</span></li>
       <li><span>A lista dos sistemas que a empresa usa (ERP, CRM, planilhas principais).</span></li>
     </ul>
@@ -249,41 +259,69 @@ table.map td:first-child { width: 32%; }
 </section>
 
 <section class="pg">
+  <div class="kick">Acesso da equipe</div>
+  <h1 class="h1">Um código. Cada pessoa entra<br/>sozinha, em 1 minuto.</h1>
+  <p class="lead">Sem convite um a um, sem cadastro manual, sem esperar a TI. A consultoria gera <b>um código de acesso da sua empresa</b>; o responsável repassa a quem precisar; cada pessoa cria a própria senha e já cai no diagnóstico da empresa.</p>
+  <div class="flow">
+    <div class="fl"><span class="num">1</span><b>Recebe o link</b><p class="small muted">Por WhatsApp ou e-mail, com o código (ex.: <span class="code">K7QM-2XPA</span>).</p></div>
+    <div class="arrow">→</div>
+    <div class="fl"><span class="num">2</span><b>Cria o acesso</b><p class="small muted">Nome, e-mail e uma senha. Não precisa confirmar e-mail.</p></div>
+    <div class="arrow">→</div>
+    <div class="fl blue"><span class="num">3</span><b>Já está na empresa</b><p class="small" style="color:var(--ink2)">Vê o diagnóstico da empresa e responde a sua parte.</p></div>
+  </div>
+  <div class="grid2" style="grid-template-columns:.78fr 1.22fr;gap:7mm;margin-top:5mm;align-items:start">
+    <div class="formshot"><img src="${b64("00-codigo-form")}"/></div>
+    <div>
+      <div class="sec" style="margin-top:0">Bom saber</div>
+      <ul class="check">
+        <li><span><b>Um código, várias pessoas.</b> Repasse o mesmo link a quem for responder — não precisa pedir um acesso por pessoa.</span></li>
+        <li><span><b>Sem o link?</b> Em ${APP}, clique em <b>Tenho um código de acesso</b> e digite o código.</span></li>
+        <li><span><b>Tem validade</b> (em geral 30 dias). Quem já entrou continua com acesso depois que o código vence.</span></li>
+        <li><span><b>Código vencido?</b> Peça um novo à consultoria — sai na hora. Já tem acesso? <b>Entrar com senha</b>.</span></li>
+                <li><span><b>Seguro:</b> o código só dá acesso à sua empresa; cada pessoa tem a própria senha.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sec">A mensagem que o responsável recebe (e pode repassar)</div>
+  <div class="msg">
+    <p>Olá! Seu acesso ao Diagnóstico de Maturidade de Dados da <b>[empresa]</b> está pronto.</p>
+    <p>1. Abra: <b>${APP}/?codigo=K7QM2XPA</b><br/>2. Em “Tenho um código de acesso”, confirme o código <b>K7QM-2XPA</b>, informe seu nome, e-mail e crie uma senha.<br/>3. Ao entrar, clique em Assistente → Tour guiado para conhecer o app em 1 minuto.</p>
+  </div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>4</span></div>
+</section>
+
+<section class="pg">
   <div class="kick">Quando não souber</div>
   <h1 class="h1">Não sabe uma resposta?<br/>Marque e siga em frente.</h1>
   <div class="howto">
     <div class="hs"><span class="num">1</span><div><b>Marque “Não sei” e anote quem saberia.</b><p class="small muted">Em “Evidência / observação”, escreva o nome ou a área (ex.: “confirmar com o RH”). Não trave o diagnóstico por isso.</p></div></div>
     <div class="hs"><span class="num">2</span><div><b>No fim, a Revisão junta tudo numa lista.</b><p class="small muted">A seção “Revisão e conclusão” mostra cada “Não sei” e as anotações. Em geral são poucas perguntas, para 2 ou 3 pessoas.</p></div></div>
-    <div class="hs"><span class="num">3</span><div><b>Resolva do jeito mais leve.</b><p class="small muted">Uma conversa de 10 minutos — o responsável pergunta e marca. Ou, se preferir que a pessoa responda direto, peça um código de acesso à consultoria (abaixo). E “Não sei” pode ficar: vira um ponto a investigar no plano.</p></div></div>
+    <div class="hs"><span class="num">3</span><div><b>Resolva do jeito mais leve.</b><p class="small muted">Uma conversa de 10 minutos — o responsável pergunta e marca. Ou, se preferir que a pessoa responda direto, mande o código de acesso da empresa (página 4). E “Não sei” pode ficar: vira um ponto a investigar no plano.</p></div></div>
   </div>
 
-  <div class="sec">Acesso em 1 minuto, sem cadastro manual</div>
-  <div class="grid2" style="align-items:start">
-    <div>
-      <p style="margin-top:0">A consultoria gera um <b>código de acesso da sua empresa</b> e envia um link. Quem recebe:</p>
-      <ul>
-        <li>abre o link (ou ${APP} → <b>Tenho um código de acesso</b>);</li>
-        <li>informa o nome, o e-mail e cria a própria senha;</li>
-        <li>entra direto no diagnóstico da empresa — nada mais a configurar.</li>
-      </ul>
-      <p class="small muted">O mesmo código serve para várias pessoas, tem validade e pode ser desativado a qualquer momento.</p>
-    </div>
-    ${shot("00-codigo", { side: true })}
+  <div class="box blue" style="margin-top:5mm;display:grid;grid-template-columns:1fr auto;gap:5mm;align-items:center">
+    <div><b>Chamar alguém custa 1 minuto.</b> <span style="color:var(--ink2)">Mande o mesmo link com o código de acesso da empresa (página 4): a pessoa cria a senha, cai direto no diagnóstico e responde só as perguntas marcadas — ao mesmo tempo que você, sem apagar nenhuma resposta.</span></div>
+    <span class="code" style="font-size:12pt">K7QM-2XPA</span>
   </div>
-
+  <div class="sec">Quem chamar, se precisar</div>
+  <div class="grid3 avoid3">
+    <div><b>Quem vive o processo.</b> <span class="muted small">Sabe as regras e as exceções do dia a dia.</span></div>
+    <div><b>Quem consolida os números.</b> <span class="muted small">Sabe de onde vem cada dado e o que é ajustado à mão.</span></div>
+    <div><b>Evite só a TI ou só a diretoria.</b> <span class="muted small">Uma conhece os sistemas; a outra tende ao otimismo.</span></div>
+  </div>
   <div class="sec">Mensagem pronta (só se chamar alguém)</div>
   <div class="msg">
     <p>Oi, <b>[nome]</b>! Estamos fazendo o diagnóstico de dados da empresa com a Moulis e preciso de você em <b>[a seção da sua área / 3 perguntas]</b> — uns 5 minutos.</p>
     <p>Entre por <b>[link com o código]</b>, crie sua senha e responda como é <b>hoje</b>. Se não souber, marque “Não sei”. Obrigado!</p>
   </div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>4</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>5</span></div>
 </section>
 
 <section class="pg">
   <div class="kick">Passo a passo · 1 a 3</div>
   <h1 class="h1" style="margin-bottom:3mm">Do primeiro acesso ao contexto</h1>
   ${STEPS.slice(0, 3).map((s, i) => `<div class="step"><div><span class="num">${i + 1}</span><h3>${s.t}</h3>${s.body}</div>${s.img}</div>`).join("")}
-  <div class="foot"><span>Moulis · Guia de início</span><span>5</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>6</span></div>
 </section>
 
 <section class="pg">
@@ -291,7 +329,7 @@ table.map td:first-child { width: 32%; }
   <h1 class="h1" style="margin-bottom:3mm">Responder e revisar</h1>
   ${STEPS.slice(3, 5).map((s, i) => `<div class="step big"><div><span class="num">${i + 4}</span><h3>${s.t}</h3>${s.body}</div>${s.img}</div>`).join("")}
   <div class="box blue" style="margin-top:4mm"><b>Pode parar e voltar quando quiser.</b> <span class="muted" style="color:var(--ink2)">As respostas são salvas na hora. Ao voltar, o app abre onde você parou.</span></div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>6</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>7</span></div>
 </section>
 
 <section class="pg">
@@ -299,7 +337,7 @@ table.map td:first-child { width: 32%; }
   <h1 class="h1" style="margin-bottom:3mm">Resultado e prioridades</h1>
   ${STEPS.slice(5).map((s, i) => `<div class="step big"><div><span class="num">${i + 6}</span><h3>${s.t}</h3>${s.body}</div>${s.img}</div>`).join("")}
   <div class="box dark" style="margin-top:4mm"><b>A decisão final é da diretoria.</b> <span class="muted">O app sugere uma ordem pelos valores estimados, mas vocês podem mudá-la por qualquer motivo — estratégia, prazo, pessoas ou orçamento — mesmo sem preencher valores.</span></div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>7</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>8</span></div>
 </section>
 
 <section class="pg">
@@ -323,7 +361,7 @@ table.map td:first-child { width: 32%; }
       </div>
     </div>
   </div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>8</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>9</span></div>
 </section>
 
 <section class="pg">
@@ -337,7 +375,8 @@ table.map td:first-child { width: 32%; }
   <div class="sec">Perguntas frequentes</div>
   <div class="faq"><b>Quanto tempo leva?</b><span class="muted small">Cerca de 40 minutos de diagnóstico e 30 minutos de priorização. Pode ser feito em partes.</span></div>
   <div class="faq"><b>Preciso saber de dados ou de TI?</b><span class="muted small">Não. As perguntas são sobre a rotina da empresa. Em dúvida, use “Explicar” ou responda “Não sei”.</span></div>
-  <div class="faq"><b>Preciso envolver várias pessoas?</b><span class="muted small">Não. Uma pessoa responde quase tudo. Se quiser chamar alguém para uma área, peça um código de acesso: a pessoa cria a própria senha e responde só a parte dela — até ao mesmo tempo, sem apagar respostas.</span></div>
+  <div class="faq"><b>Preciso envolver várias pessoas?</b><span class="muted small">Não. Uma pessoa responde quase tudo. Se quiser chamar alguém para uma área, repasse o código de acesso da empresa: a pessoa cria a própria senha e responde só a parte dela — até ao mesmo tempo, sem apagar respostas.</span></div>
+  <div class="faq"><b>Como coloco mais alguém da equipe?</b><span class="muted small">Repasse o link com o código de acesso da empresa. A pessoa cria a própria senha em 1 minuto — sem pedir nada à consultoria, enquanto o código estiver válido.</span></div>
   <div class="faq"><b>Errei uma resposta. E agora?</b><span class="muted small">É só voltar à seção e trocar. No relatório, “Editar respostas” reabre o diagnóstico.</span></div>
   <div class="faq"><b>Quem vê os dados da minha empresa?</b><span class="muted small">Só as pessoas da sua empresa e a equipe Moulis. Nenhuma outra empresa tem acesso.</span></div>
   <div class="faq"><b>A IA decide o nível?</b><span class="muted small">Não. O nível é calculado por regras fixas. O assistente explica, sugere e redige — sempre com a sua confirmação.</span></div>
@@ -346,7 +385,7 @@ table.map td:first-child { width: 32%; }
     <div><div class="disp" style="font-size:16pt;font-weight:800">Pronto para começar?</div><span class="muted">Entre, faça o tour guiado e crie o diagnóstico.</span></div>
     <span class="chip blue" style="font-size:10pt">${APP}</span>
   </div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>9</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>10</span></div>
 </section>
 </body></html>`;
 
