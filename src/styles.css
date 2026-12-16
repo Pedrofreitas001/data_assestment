@@ -1338,3 +1338,34 @@ html { scroll-behavior: smooth; }
 .side-account { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; color: inherit; text-decoration: none; border-radius: 8px; padding: 4px; margin: -4px; }
 .side-account:hover { background: rgba(255,255,255,.06); }
 .side-account.active .r { color: #fff; }
+
+/* =====================================================================
+   Códigos de acesso (Clientes → Códigos de acesso)
+   ===================================================================== */
+.ac-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: stretch; }
+.ac-fresh { display: flex; flex-direction: column; }
+.ac-fresh.on { border-color: var(--tour); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
+.ac-kicker { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--tour); }
+.ac-code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 40px; font-weight: 700; letter-spacing: .08em; margin: 8px 0 6px; color: var(--ink); }
+.ac-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ac-msg { margin: 14px 0 0; white-space: pre-wrap; font-family: inherit; font-size: 12.5px; line-height: 1.5; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; color: var(--ink-2); }
+.ac-empty { margin: auto; text-align: center; display: grid; gap: 6px; justify-items: center; color: var(--ink-3); max-width: 340px; }
+.ac-empty b { color: var(--ink); }
+.ac-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 700; letter-spacing: .05em; }
+.ac-st { font-size: 11.5px; font-weight: 600; border-radius: 99px; padding: 2px 9px; border: 1px solid var(--line-2); color: var(--ink-3); }
+.ac-st-ativo { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.ac-st-desativado, .ac-st-expirado, .ac-st-esgotado { background: var(--surface-2); }
+.ac-row-actions { white-space: nowrap; text-align: right; }
+@media (max-width: 860px) { .ac-grid { grid-template-columns: 1fr; } .ac-code { font-size: 32px; } }
+
+/* Diagnóstico: Parte 1 (visão geral) × Parte 2 (áreas específicas) */
+.stepper-group b { display: block; font-weight: 700; color: var(--ink-2); }
+.stepper-group span { display: block; text-transform: none; letter-spacing: 0; font-size: 11.5px; color: var(--ink-3); margin-top: 2px; }
+.part-badge { display: flex; align-self: flex-start; width: fit-content; font-size: 11.5px; font-weight: 600; border-radius: 99px; padding: 3px 10px; margin-bottom: 10px; }
+.part-badge.geral { background: var(--ink); color: #fff; }
+.part-badge.area { background: var(--tour-soft); color: var(--tour-dark); border: 1px solid #cfdcff; }
+.login-code { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+.confirm-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left; padding: 8px 4px; border-top: 1px solid var(--line); }
+.confirm-row:first-child { border-top: 0; }
+.confirm-sec { min-width: 150px; max-width: 150px; }
+@media (max-width: 640px) { .confirm-row { flex-direction: column; gap: 2px; } .confirm-sec { max-width: none; } }

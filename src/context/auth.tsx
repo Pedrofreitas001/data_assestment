@@ -13,6 +13,8 @@ interface AuthState {
   signInPassword: (email: string, password: string) => Promise<void>;
   signInMagic: (email: string) => Promise<void>;
   signUp: (email: string, password: string, fullName: string) => Promise<void>;
+  /** Cadastro com código de acesso da empresa: cria o usuário no servidor e já entra. */
+  joinWithCode: (code: string, fullName: string, email: string, password: string) => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
   enterDemo: () => void;
   signOut: () => Promise<void>;
@@ -90,6 +92,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     async signUp(email, password, fullName) {
       const { error } = await supabase!.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
+      if (error) throw authError(error);
+    },
+    async joinWithCode(code, fullName, email, password) {
+      const res = await fetch("/api/join", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, full_name: fullName, email, password }),
+      });
+      const out = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) throw new Error(out.error || "Não foi possível criar o acesso.");
+      const { error } = await supabase!.auth.signInWithPassword({ email: email.trim().toLowerCase(), password });
       if (error) throw authError(error);
     },
     async resetPassword(email) {

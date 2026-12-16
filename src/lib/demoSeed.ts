@@ -133,5 +133,5 @@ export function demoSeed(): Record<TableName, unknown[]> {
     },
   ];
 
-  return { organizations: orgs, assessments: [assessA, assessB], kpis, profiles, chat_threads: threads, priorities, impact_maps, steward_reviews };
+  return { organizations: orgs, assessments: [assessA, assessB], kpis, profiles, chat_threads: threads, priorities, impact_maps, steward_reviews, access_codes: [] };
 }

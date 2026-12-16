@@ -24,10 +24,10 @@ const shot = (n, { side = false, ratio = null, top = 0 } = {}) => {
 const STEPS = [
   {
     t: "Entre no app",
-    img: shot("00-entrar", { side: true }),
-    body: `<p>Você recebe um <b>convite por e-mail</b>. Abra o link e defina sua senha — ele já leva à tela certa.</p>
-      <ul><li>Nos próximos acessos: <b>${APP}</b>, com e-mail e senha.</li>
-      <li>Esqueceu? Clique em <b>Esqueci a senha</b> na tela de entrada.</li>
+    img: shot("00-codigo", { side: true }),
+    body: `<p>A consultoria envia um <b>link com o código de acesso</b> da sua empresa. Abra, informe nome e e-mail e <b>crie sua senha</b> — você já entra vinculado(a) à empresa.</p>
+      <ul><li>Sem o link? Em <b>${APP}</b>, clique em <b>Tenho um código de acesso</b>.</li>
+      <li>Nos próximos acessos: e-mail e senha. Esqueceu? <b>Esqueci a senha</b>.</li>
       <li>Para trocar a senha depois, clique no <b>seu nome</b>, no rodapé do menu.</li></ul>`,
   },
   {
@@ -40,8 +40,8 @@ const STEPS = [
     t: "Crie o diagnóstico e conte o contexto",
     img: shot("04-contexto"),
     body: `<p>Em <b>Diagnósticos → Novo diagnóstico</b> (ou <b>Iniciar diagnóstico</b>, no Início).</p>
-      <ul><li>Primeira etapa: <b>Contexto da empresa</b> — segmento, porte, sistemas usados, quem cuida dos dados, o objetivo principal e as dificuldades.</li>
-      <li>Marque as <b>áreas</b> que entram no diagnóstico (comercial, marketing, financeiro…).</li></ul>`,
+      <ul><li>Primeira etapa (Parte 1): <b>Contexto da empresa</b> — segmento, porte, sistemas usados, quem cuida dos dados, o objetivo principal e as dificuldades.</li>
+      <li>Marque as <b>áreas</b> que entram no diagnóstico — cada uma vira uma seção curta na Parte 2.</li></ul>`,
   },
   {
     t: "Responda as perguntas",
@@ -50,7 +50,7 @@ const STEPS = [
       <ul><li><b>Não sei</b> também é resposta: vira um ponto a investigar.</li>
       <li><b>Explicar</b> chama o assistente; <b>Evidência / observação</b> registra a prova.</li>
       <li>Prefere conversar? <b>Responder conversando</b>: o assistente pergunta e marca as opções para você revisar.</li>
-      <li>Várias pessoas? Cada uma responde as suas seções no mesmo diagnóstico (páginas 3 a 5).</li></ul>`,
+      <li>Precisa de alguém? Essa pessoa entra no mesmo diagnóstico e responde só a parte dela; uma resposta não apaga a outra (página 4).</li></ul>`,
   },
   {
     t: "Revise e conclua",
@@ -175,7 +175,7 @@ table.map td:first-child { width: 32%; }
       <span class="chip blue">Acesse: <b>${APP}</b></span>
       <span class="chip"><b>~40 min</b> de diagnóstico</span>
       <span class="chip"><b>~30 min</b> de priorização</span>
-      <span class="chip">Cada área responde a sua parte</span>
+      <span class="chip">Uma pessoa responde · os outros só se precisar</span>
     </div>
   </div>
   <div class="foot"><span>Moulis Advisory</span><span>Piloto · empresas convidadas</span></div>
@@ -193,22 +193,22 @@ table.map td:first-child { width: 32%; }
 
   <div class="sec">Quem participa</div>
   <div class="grid3">
-    <div class="box"><div class="t">O responsável pelo diagnóstico</div><p class="small muted">Coordena: distribui as seções, acompanha, revisa e conclui. Não precisa responder tudo sozinho.</p></div>
-    <div class="box"><div class="t">Quem conhece cada área</div><p class="small muted">Cada seção pode ser respondida por uma pessoa diferente — quem vive o processo e entende os números dele.</p></div>
-    <div class="box"><div class="t">Diretoria</div><p class="small muted">Participa da priorização: diz quanto cada área movimenta e decide a ordem de ataque.</p></div>
+    <div class="box"><div class="t">Um responsável</div><p class="small muted">Responde o diagnóstico — cerca de 1 hora, em uma ou duas vezes — e conclui.</p></div>
+    <div class="box"><div class="t">Alguém de uma área · se precisar</div><p class="small muted">Só quando o responsável não souber: 5 a 10 minutos, poucas perguntas.</p></div>
+    <div class="box"><div class="t">Diretoria</div><p class="small muted">30 minutos na priorização: diz quanto cada área movimenta e decide a ordem de ataque.</p></div>
   </div>
-  <p class="small muted" style="margin-top:3mm">Ninguém precisa ser especialista em dados. As páginas 3 a 5 mostram como escolher quem responde cada parte.</p>
+  <p class="small muted" style="margin-top:3mm">Ninguém precisa ser especialista em dados. As páginas 3 e 4 mostram como fazer com o mínimo de gente.</p>
 
   <div class="sec">Antes de começar</div>
   <div class="grid2">
     <ul class="check">
-      <li><span>Convite aceito e senha definida.</span></li>
+      <li><span>Acesso criado (código ou convite enviado pela consultoria).</span></li>
       <li><span>Uma hora reservada na agenda para a primeira rodada (dá para fazer em mais de uma vez).</span></li>
       <li><span>A lista dos sistemas que a empresa usa (ERP, CRM, planilhas principais).</span></li>
     </ul>
     <ul class="check">
       <li><span>Os principais relatórios ou indicadores que a diretoria acompanha.</span></li>
-      <li><span>Quem vai responder cada seção (veja as páginas 3 a 5).</span></li>
+      <li><span>Quem será o responsável pelo diagnóstico (página 3).</span></li>
       <li><span>Uma reunião de 30 minutos com a diretoria marcada para a priorização.</span></li>
     </ul>
   </div>
@@ -217,35 +217,31 @@ table.map td:first-child { width: 32%; }
 
 
 <section class="pg">
-  <div class="kick">Quem responde · 1 de 3</div>
-  <h1 class="h1">Quem responde não é a TI.<br/>É quem vive o processo.</h1>
-  <p class="lead">Cada parte do diagnóstico pode ser respondida por uma pessoa diferente. Para cada área, procure quem conhece o trabalho por dentro — não o cargo mais alto, nem quem cuida dos sistemas.</p>
-  <div class="sec">O perfil certo em cada área</div>
-  <div class="grid3">
-    <div class="box"><div class="who">1</div><div class="t">Quem vive o processo</div><p class="small muted">Sabe como o trabalho acontece do começo ao fim: as regras, as exceções e onde costuma dar problema.</p><p class="small"><i>Ex.: o coordenador que faz o fechamento, o gerente que aprova os pedidos.</i></p></div>
-    <div class="box"><div class="who">2</div><div class="t">Quem entende os números</div><p class="small muted">Acompanha os indicadores da área e decide com eles. Sabe o que cada número quer dizer.</p><p class="small"><i>Ex.: o gestor que apresenta os resultados da área à diretoria.</i></p></div>
-    <div class="box"><div class="who">3</div><div class="t">Quem consolida os números</div><p class="small muted">Monta os relatórios e as planilhas. Sabe de onde vem cada dado e o que é ajustado à mão.</p><p class="small"><i>Ex.: o analista, o controller, quem fecha a planilha do mês.</i></p></div>
-  </div>
-  <div class="box blue" style="margin-top:4mm"><b>Uma pessoa com os três perfis é o ideal.</b> <span style="color:var(--ink2)">Se não houver, respondam em dupla: quem vive o processo + quem consolida os números. Juntos, eles acertam mais do que qualquer um sozinho.</span></div>
-
-  <div class="sec">O responsável pelo diagnóstico</div>
+  <div class="kick">Quem responde</div>
+  <h1 class="h1">Uma pessoa responde.<br/>Os outros, só se precisar.</h1>
+  <p class="lead">São poucas perguntas — cerca de 4 por tema. Não é preciso mobilizar a empresa: <b>uma pessoa que conhece o negócio responde quase tudo</b> e chama alguém só nas perguntas que não souber.</p>
+  <div class="sec">O que tem no diagnóstico</div>
   <div class="grid2">
-    <div>
-      <p>É quem coordena. Não precisa saber tudo nem responder tudo:</p>
-      <ul>
-        <li>define quem responde cada seção e avisa as pessoas;</li>
-        <li>acompanha o andamento e tira dúvidas com o assistente;</li>
-        <li>revisa as respostas em <b>Revisão e conclusão</b> e conclui;</li>
-        <li>leva o resultado para a priorização com a diretoria.</li>
-      </ul>
-    </div>
+    <div class="box dark"><div class="w" style="color:#8fb0ff;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Parte 1 · Visão geral</div><div class="t" style="margin-top:1.5mm">Vale para a empresa toda</div><p class="small muted" style="margin:0">Contexto + 8 temas (estratégia, fontes, qualidade, governança, segurança…). <b style="color:#fff">~30 perguntas · ~25 min.</b></p></div>
+    <div class="box blue"><div class="w" style="color:var(--blue);font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Parte 2 · Áreas específicas</div><div class="t" style="margin-top:1.5mm">Uma seção curta por área marcada</div><p class="small" style="margin:0;color:var(--ink2)">Qualidade dos dados de cada área (comercial, financeiro…). <b>4 a 5 perguntas · ~5 min por área.</b></p></div>
+  </div>
+  <p class="small muted" style="margin-top:2mm">No app, as duas partes aparecem separadas no menu à esquerda e cada tela mostra um selo: <b style="color:var(--ink)">Parte 1 · Visão geral</b> ou <b style="color:var(--blue)">Parte 2 · Área específica</b>.</p>
+
+  <div class="sec">O modelo leve: 1 + poucos</div>
+  <div class="grid3">
+    <div class="box"><div class="who">1</div><div class="t">O responsável · sempre</div><p class="small muted">Responde a Parte 1 inteira e as áreas que conhece. Uma ou duas sessões de 30 minutos.</p></div>
+    <div class="box"><div class="who">2</div><div class="t">Um gestor de área · se precisar</div><p class="small muted">Só para uma área que o responsável não conhece bem: ~5 minutos, só aquela seção.</p></div>
+    <div class="box"><div class="who">3</div><div class="t">Diretoria · uma vez</div><p class="small muted">30 minutos na Priorização, para estimar o ganho e decidir a ordem. Não responde o diagnóstico.</p></div>
+  </div>
+
+  <div class="sec">Quem é o responsável ideal</div>
+  <div class="grid2">
+    <p style="margin:0">Alguém que <b>vive os processos</b>, <b>entende os números</b> e sabe <b>como eles são consolidados</b> — por exemplo, o controller, o gerente de planejamento, o gerente geral ou um analista sênior de BI. Não precisa ser de TI nem saber tudo.</p>
     <div class="box">
-      <div class="t">Teste rápido para escolher</div>
-      <ul class="check">
-        <li><span>Conhece o negócio além da própria área?</span></li>
-        <li><span>Sabe de onde vêm os números que a diretoria vê?</span></li>
-        <li><span>É ouvido(a) pelos gestores das áreas?</span></li>
-        <li><span>Tem de 2 a 3 horas nas próximas duas semanas?</span></li>
+      <ul class="check" style="margin:0">
+        <li><span>Conhece o negócio além da própria área.</span></li>
+        <li><span>Sabe de onde vêm os números que a diretoria vê.</span></li>
+        <li><span>Tem cerca de 1 hora nas próximas duas semanas.</span></li>
       </ul>
     </div>
   </div>
@@ -253,47 +249,41 @@ table.map td:first-child { width: 32%; }
 </section>
 
 <section class="pg">
-  <div class="kick">Quem responde · 2 de 3</div>
-  <h1 class="h1">Quem responde cada parte</h1>
-  <p class="lead" style="font-size:11pt">Use o quadro como ponto de partida e ajuste à sua empresa: uma mesma pessoa pode responder várias seções, e uma seção pode ter mais de uma pessoa.</p>
-  <div class="sec">1 · Contexto, capacidades e priorização</div>
-  <table class="map"><thead><tr><th>Seção no app</th><th>Quem responde</th><th>Cargos típicos</th></tr></thead><tbody><tr><td><b>Contexto da empresa</b></td><td>O responsável pelo diagnóstico, com a diretoria</td><td class="muted">Diretor(a), gerente geral</td></tr><tr><td><b>Estratégia & Uso de Dados</b></td><td>Quem conduz as reuniões de resultado</td><td class="muted">Diretor(a), gerente geral, controller</td></tr><tr><td><b>Fontes & Infraestrutura</b></td><td>Quem consolida os números</td><td class="muted">Analista de BI ou de dados, controller, TI</td></tr><tr><td><b>Qualidade de Dados</b></td><td>Quem consolida + o dono do processo</td><td class="muted">Analista de BI, controller, coordenador da área</td></tr><tr><td><b>Integração & Dados Mestres</b></td><td>Quem cuida dos cadastros e dos sistemas</td><td class="muted">TI, responsável pelo cadastro</td></tr><tr><td><b>Governança & Responsabilidades</b></td><td>Diretoria, com o responsável pelo diagnóstico</td><td class="muted">Diretor(a), gerentes</td></tr><tr><td><b>Segurança, Acesso & LGPD</b></td><td>TI, com o jurídico ou o encarregado de LGPD</td><td class="muted">TI, jurídico, encarregado (DPO)</td></tr><tr><td><b>Pessoas & Cultura</b></td><td>RH, com um gestor de área</td><td class="muted">RH, gerente de área</td></tr><tr><td><b>Automação & Prontidão para IA</b></td><td>Quem consolida os números, com a TI</td><td class="muted">Analista de BI, TI</td></tr><tr><td><b>Priorização</b> <span class="muted">(menu próprio)</span></td><td>Diretoria, com o responsável pelo diagnóstico — cerca de 30 minutos</td><td class="muted">CEO, diretores</td></tr></tbody></table>
-  <div class="sec">2 · Qualidade dos dados por área</div>
-  <p class="small muted" style="margin-bottom:3mm">Cada área marcada no contexto vira uma seção curta (4 a 6 perguntas). Quem responde: <b style="color:var(--ink)">o dono do processo da área + quem monta os relatórios dela.</b></p>
-  <div class="areas"><div class="area"><b>Comercial & Clientes</b><span>gerente comercial + analista comercial</span></div><div class="area"><b>Marketing & Geração de Demanda</b><span>gerente de marketing ou de performance</span></div><div class="area"><b>Financeiro & Controladoria</b><span>controller ou coordenador financeiro</span></div><div class="area"><b>Pessoas & RH</b><span>coordenador de RH ou de DP</span></div><div class="area"><b>Operações & Entrega</b><span>gerente de operações ou de atendimento</span></div><div class="area"><b>Compras & Fornecedores</b><span>comprador líder ou gerente de suprimentos</span></div><div class="area"><b>Cadastros & Dados Mestres</b><span>quem aprova e mantém os cadastros</span></div><div class="area"><b>Estoque & Inventário</b><span>coordenador de estoque ou de inventário</span></div><div class="area"><b>Logística & Transporte</b><span>coordenador de logística ou expedição</span></div><div class="area"><b>E-commerce & Canais Digitais</b><span>gerente de e-commerce</span></div><div class="area"><b>Produção & Qualidade</b><span>PCP ou coordenador de qualidade</span></div><div class="area"><b>Projetos, Contratos & Horas</b><span>PMO ou controller de projetos</span></div></div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>4</span></div>
-</section>
-
-<section class="pg">
-  <div class="kick">Quem responde · 3 de 3</div>
-  <h1 class="h1">Como dividir as seções no app</h1>
+  <div class="kick">Quando não souber</div>
+  <h1 class="h1">Não sabe uma resposta?<br/>Marque e siga em frente.</h1>
   <div class="howto">
-    <div class="hs"><span class="num">1</span><div><b>Um acesso para cada pessoa.</b><p class="small muted">Peça à consultoria um convite por e-mail para cada pessoa que vai responder. Todos da empresa veem o mesmo diagnóstico.</p></div></div>
-    <div class="hs"><span class="num">2</span><div><b>O responsável cria o diagnóstico e preenche o contexto.</b><p class="small muted">É no contexto que se marcam as áreas — e cada área marcada vira uma seção.</p></div></div>
-    <div class="hs"><span class="num">3</span><div><b>Avise cada pessoa de quais seções são dela.</b><p class="small muted">Os nomes das seções aparecem à esquerda do diagnóstico, iguais aos do quadro da página anterior. Use a mensagem abaixo.</p></div></div>
-    <div class="hs"><span class="num">4</span><div><b>Cada pessoa responde só as suas seções — pode ser ao mesmo tempo.</b><p class="small muted">Cada resposta é salva sem apagar as dos colegas. Em “Evidência / observação”, vale anotar de onde veio a informação.</p></div></div>
-    <div class="hs"><span class="num">5</span><div><b>O responsável revisa e conclui.</b><p class="small muted">Em “Revisão e conclusão”: o que ficou pendente, as respostas “Não sei” e possíveis contradições entre as áreas.</p></div></div>
+    <div class="hs"><span class="num">1</span><div><b>Marque “Não sei” e anote quem saberia.</b><p class="small muted">Em “Evidência / observação”, escreva o nome ou a área (ex.: “confirmar com o RH”). Não trave o diagnóstico por isso.</p></div></div>
+    <div class="hs"><span class="num">2</span><div><b>No fim, a Revisão junta tudo numa lista.</b><p class="small muted">A seção “Revisão e conclusão” mostra cada “Não sei” e as anotações. Em geral são poucas perguntas, para 2 ou 3 pessoas.</p></div></div>
+    <div class="hs"><span class="num">3</span><div><b>Resolva do jeito mais leve.</b><p class="small muted">Uma conversa de 10 minutos — o responsável pergunta e marca. Ou, se preferir que a pessoa responda direto, peça um código de acesso à consultoria (abaixo). E “Não sei” pode ficar: vira um ponto a investigar no plano.</p></div></div>
   </div>
-  <div class="sec">Mensagem pronta para enviar às áreas</div>
+
+  <div class="sec">Acesso em 1 minuto, sem cadastro manual</div>
+  <div class="grid2" style="align-items:start">
+    <div>
+      <p style="margin-top:0">A consultoria gera um <b>código de acesso da sua empresa</b> e envia um link. Quem recebe:</p>
+      <ul>
+        <li>abre o link (ou ${APP} → <b>Tenho um código de acesso</b>);</li>
+        <li>informa o nome, o e-mail e cria a própria senha;</li>
+        <li>entra direto no diagnóstico da empresa — nada mais a configurar.</li>
+      </ul>
+      <p class="small muted">O mesmo código serve para várias pessoas, tem validade e pode ser desativado a qualquer momento.</p>
+    </div>
+    ${shot("00-codigo", { side: true })}
+  </div>
+
+  <div class="sec">Mensagem pronta (só se chamar alguém)</div>
   <div class="msg">
-    <p>Oi, <b>[nome]</b>! Estamos fazendo o diagnóstico de maturidade de dados da empresa com a Moulis Advisory e preciso da sua ajuda nas seções <b>[nomes das seções]</b>.</p>
-    <p>São perguntas sobre como a sua área trabalha com os números no dia a dia — leva uns 15 minutos. Responda como é <b>hoje</b>, não como deveria ser; se não souber, marque “Não sei”.</p>
-    <p>Acesso: <b>${APP}</b> → Diagnósticos → <b>[nome do diagnóstico]</b>. Se tiver dúvida, use o botão “Explicar” em cada pergunta. Prazo: <b>[data]</b>. Obrigado!</p>
+    <p>Oi, <b>[nome]</b>! Estamos fazendo o diagnóstico de dados da empresa com a Moulis e preciso de você em <b>[a seção da sua área / 3 perguntas]</b> — uns 5 minutos.</p>
+    <p>Entre por <b>[link com o código]</b>, crie sua senha e responda como é <b>hoje</b>. Se não souber, marque “Não sei”. Obrigado!</p>
   </div>
-  <div class="sec">Quem não deve responder sozinho</div>
-  <div class="grid3 avoid3">
-    <div><b>Só a TI.</b> <span class="muted small">Conhece os sistemas, mas não como a área usa os dados.</span></div>
-    <div><b>Só a diretoria.</b> <span class="muted small">Tende a enxergar a empresa melhor do que ela está.</span></div>
-    <div><b>Quem chegou agora.</b> <span class="muted small">Ainda não conhece as exceções e os ajustes do dia a dia.</span></div>
-  </div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>5</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>4</span></div>
 </section>
 
 <section class="pg">
   <div class="kick">Passo a passo · 1 a 3</div>
   <h1 class="h1" style="margin-bottom:3mm">Do primeiro acesso ao contexto</h1>
   ${STEPS.slice(0, 3).map((s, i) => `<div class="step"><div><span class="num">${i + 1}</span><h3>${s.t}</h3>${s.body}</div>${s.img}</div>`).join("")}
-  <div class="foot"><span>Moulis · Guia de início</span><span>6</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>5</span></div>
 </section>
 
 <section class="pg">
@@ -301,7 +291,7 @@ table.map td:first-child { width: 32%; }
   <h1 class="h1" style="margin-bottom:3mm">Responder e revisar</h1>
   ${STEPS.slice(3, 5).map((s, i) => `<div class="step big"><div><span class="num">${i + 4}</span><h3>${s.t}</h3>${s.body}</div>${s.img}</div>`).join("")}
   <div class="box blue" style="margin-top:4mm"><b>Pode parar e voltar quando quiser.</b> <span class="muted" style="color:var(--ink2)">As respostas são salvas na hora. Ao voltar, o app abre onde você parou.</span></div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>7</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>6</span></div>
 </section>
 
 <section class="pg">
@@ -309,7 +299,7 @@ table.map td:first-child { width: 32%; }
   <h1 class="h1" style="margin-bottom:3mm">Resultado e prioridades</h1>
   ${STEPS.slice(5).map((s, i) => `<div class="step big"><div><span class="num">${i + 6}</span><h3>${s.t}</h3>${s.body}</div>${s.img}</div>`).join("")}
   <div class="box dark" style="margin-top:4mm"><b>A decisão final é da diretoria.</b> <span class="muted">O app sugere uma ordem pelos valores estimados, mas vocês podem mudá-la por qualquer motivo — estratégia, prazo, pessoas ou orçamento — mesmo sem preencher valores.</span></div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>8</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>7</span></div>
 </section>
 
 <section class="pg">
@@ -320,20 +310,20 @@ table.map td:first-child { width: 32%; }
       <div class="tip"><i>1</i><div><b>Responda como é hoje.</b><span class="muted small">O objetivo é saber onde começar, não tirar nota alta. Resposta otimista gera plano errado.</span></div></div>
       <div class="tip"><i>2</i><div><b>“Não sei” é uma boa resposta.</b><span class="muted small">Mostra um ponto cego — e vira um passo para investigar no plano.</span></div></div>
       <div class="tip"><i>3</i><div><b>Peça para ver.</b><span class="muted small">“Você consegue me mostrar?” é a melhor pergunta. Registre a prova em Evidência / observação.</span></div></div>
-      <div class="tip"><i>4</i><div><b>Chame quem opera os dados.</b><span class="muted small">Quem decide e quem faz o relatório veem coisas diferentes. Os dois juntos acertam mais.</span></div></div>
+      <div class="tip"><i>4</i><div><b>Pergunte em vez de convocar.</b><span class="muted small">Na dúvida, uma conversa de 10 minutos com quem opera os dados resolve. Não precisa de reunião com todos.</span></div></div>
       <div class="tip"><i>5</i><div><b>Nada de senhas no chat.</b><span class="muted small">O assistente bloqueia textos que parecem senhas. Para falar de acessos, diga onde ficam e quem cuida.</span></div></div>
     </div>
     <div>
       <div class="sec" style="margin-top:0">Cronograma sugerido · 2 semanas</div>
       <div class="time" style="grid-template-columns:1fr">
         <div class="box"><div class="w">Dia 1</div><div class="t"><b>Início com a Moulis (30 min)</b></div><p class="small muted" style="margin:0">Acesso, tour guiado e contexto da empresa, juntos.</p></div>
-        <div class="box"><div class="w">Semana 1</div><div class="t"><b>Diagnóstico</b></div><p class="small muted" style="margin:0">Cada pessoa responde as seções da sua área; o responsável acompanha e revisa.</p></div>
+        <div class="box"><div class="w">Semana 1</div><div class="t"><b>Diagnóstico</b></div><p class="small muted" style="margin:0">O responsável responde (1 hora) e tira os “Não sei” com quem souber.</p></div>
         <div class="box"><div class="w">Semana 2</div><div class="t"><b>Priorização (30 min)</b></div><p class="small muted" style="margin:0">A diretoria estima o ganho por área e decide a ordem.</p></div>
         <div class="box blue"><div class="w">Fim da semana 2</div><div class="t"><b>Reunião de resultado</b></div><p class="small muted" style="margin:0;color:var(--ink2)">Nível, ordem de ataque e os primeiros passos com responsável.</p></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>9</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>8</span></div>
 </section>
 
 <section class="pg">
@@ -347,7 +337,7 @@ table.map td:first-child { width: 32%; }
   <div class="sec">Perguntas frequentes</div>
   <div class="faq"><b>Quanto tempo leva?</b><span class="muted small">Cerca de 40 minutos de diagnóstico e 30 minutos de priorização. Pode ser feito em partes.</span></div>
   <div class="faq"><b>Preciso saber de dados ou de TI?</b><span class="muted small">Não. As perguntas são sobre a rotina da empresa. Em dúvida, use “Explicar” ou responda “Não sei”.</span></div>
-  <div class="faq"><b>Mais de uma pessoa pode responder?</b><span class="muted small">Sim — é o recomendado. Cada pessoa responde as seções da sua área, até ao mesmo tempo; uma resposta não apaga a outra.</span></div>
+  <div class="faq"><b>Preciso envolver várias pessoas?</b><span class="muted small">Não. Uma pessoa responde quase tudo. Se quiser chamar alguém para uma área, peça um código de acesso: a pessoa cria a própria senha e responde só a parte dela — até ao mesmo tempo, sem apagar respostas.</span></div>
   <div class="faq"><b>Errei uma resposta. E agora?</b><span class="muted small">É só voltar à seção e trocar. No relatório, “Editar respostas” reabre o diagnóstico.</span></div>
   <div class="faq"><b>Quem vê os dados da minha empresa?</b><span class="muted small">Só as pessoas da sua empresa e a equipe Moulis. Nenhuma outra empresa tem acesso.</span></div>
   <div class="faq"><b>A IA decide o nível?</b><span class="muted small">Não. O nível é calculado por regras fixas. O assistente explica, sugere e redige — sempre com a sua confirmação.</span></div>
@@ -356,7 +346,7 @@ table.map td:first-child { width: 32%; }
     <div><div class="disp" style="font-size:16pt;font-weight:800">Pronto para começar?</div><span class="muted">Entre, faça o tour guiado e crie o diagnóstico.</span></div>
     <span class="chip blue" style="font-size:10pt">${APP}</span>
   </div>
-  <div class="foot"><span>Moulis · Guia de início</span><span>10</span></div>
+  <div class="foot"><span>Moulis · Guia de início</span><span>9</span></div>
 </section>
 </body></html>`;
 

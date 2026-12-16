@@ -12,9 +12,10 @@ import { scoreAssessment } from "../model/scoring";
 import type { Assessment, Organization } from "../model/types";
 import { Bar, Drawer, Empty, Field, LevelPill, LoadingPage, Metrics, PageHead, StatusBadge, Tabs } from "../components/ui";
 import AdminUsers from "./AdminUsers";
+import AdminAccessCodes from "./AdminAccessCodes";
 import { MatrixHeatmap } from "../components/charts";
 
-type Tab = "carteira" | "comparativo" | "usuarios";
+type Tab = "carteira" | "comparativo" | "usuarios" | "acesso";
 
 export default function Admin() {
   const { reloadOrgs, setOrgId } = useOrg();
@@ -93,7 +94,7 @@ export default function Admin() {
         />
       </div>
 
-      <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ key: "carteira", label: "Carteira", count: rows.length }, { key: "comparativo", label: "Comparativo" }, { key: "usuarios", label: "Usuários" }]} />
+      <Tabs<Tab> value={tab} onChange={setTab} tabs={[{ key: "carteira", label: "Carteira", count: rows.length }, { key: "comparativo", label: "Comparativo" }, { key: "usuarios", label: "Usuários" }, { key: "acesso", label: "Códigos de acesso" }]} />
 
       {tab === "carteira" && (
         <div className="card">
@@ -191,6 +192,7 @@ export default function Admin() {
       )}
 
       {tab === "usuarios" && <AdminUsers embedded />}
+      {tab === "acesso" && <AdminAccessCodes />}
 
       {edit && (
         <OrgDrawer

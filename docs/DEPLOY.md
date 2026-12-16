@@ -121,6 +121,21 @@ Os dados são fictícios (nomes e e-mails de exemplo). Para atualizar o conteúd
 - **Steward** (menu próprio, **só equipe Moulis**): avalia se uma pessoa da empresa consegue conduzir o diagnóstico com as áreas — não se é especialista em dados. São 11 perguntas em 4 blocos (negócio, familiaridade com dados, trânsito entre as áreas, tempo e apoio), cada uma com "como checar" na conversa. A avaliação é feita em etapas (pessoa, os 4 blocos e resultado), com a nota ao vivo no rodapé e um radar do perfil. O resultado traz um perfil ("Em condições de conduzir", "Forte no negócio, precisa de apoio em dados"…), como apoiar a pessoa e a opção de marcar o steward escolhido. O cliente não vê estas avaliações nem pela API.
 - Nova área **Marketing & Geração de Demanda** no diagnóstico (verba por canal, origem dos contatos, atribuição, base de contatos) e três KPIs na biblioteca: CAC, custo por contato e conversão de contato em venda. Sugerida para comércio, serviços, saúde, educação e indústria; pode ser marcada por qualquer empresa no contexto.
 
+## Códigos de acesso (cadastro de equipes sem passar pelo Supabase)
+
+- **Antes de usar, rode no SQL Editor do Supabase** `supabase/migrations/0006_codigos_acesso.sql` (ou `setup_completo.sql` inteiro de novo). Cria a tabela `access_codes`, as funções `claim_access_code`/`release_access_code` (só o servidor pode chamá-las) e **corrige uma falha de segurança** (abaixo).
+- Na Vercel, a função `/api/join` usa `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (as mesmas do convite por e-mail).
+- **Admin → Códigos de acesso**: escolha a empresa, um nome de grupo (opcional), a validade (7/30/90 dias ou sem prazo) e o limite de pessoas (opcional). "Gerar código" mostra o código (ex.: `K7QM-2XPA`) com **Copiar mensagem pronta**, **Copiar link** e **Copiar código**. A lista mostra quantas pessoas já entraram e permite **Desativar/Reativar** — quem já entrou continua com acesso.
+- Quem recebe abre o link (`…/?codigo=K7QM2XPA`) ou clica em **Tenho um código de acesso** na tela de entrada, informa nome, e-mail e cria a senha. A conta nasce **confirmada**, com papel `cliente` e vinculada à empresa do código — sem e-mail de confirmação, sem cadastro manual.
+- Segurança: a empresa vem só do código (validado no servidor, uso reservado de forma atômica e devolvido se a criação falhar). Só a equipe Moulis vê e cria códigos.
+
+### Falha corrigida: papel definido pelo próprio usuário
+
+O gatilho antigo `handle_new_user` lia papel e empresa de `raw_user_meta_data`, que **qualquer pessoa controla** ao se cadastrar pela tela pública (chave anon). Na prática, alguém podia se cadastrar como `admin`. Agora o gatilho lê `raw_app_meta_data` (só o servidor grava) e o convite de admin grava papel e empresa por lá. Depois de rodar a 0006:
+
+1. **Desligue o cadastro público**: Authentication → Sign In / Providers → **Allow new users to sign up** = desligado. Convites e códigos de acesso continuam funcionando (usam a service role).
+2. **Confira quem é admin/consultor**: `select p.full_name, u.email, p.role, p.created_at from profiles p join auth.users u on u.id = p.id where p.role in ('admin','consultor') order by p.created_at;` — rebaixe quem não deveria estar lá (`update profiles set role = 'cliente' where id = '…';`).
+
 ## Tour guiado
 
 - No topo do assistente há o botão azul **Tour guiado**. Ele apresenta a tela atual: destaca cada seção (o resto da tela escurece), explica em uma frase e segue com "Próximo". Sai pelo **X**, pela tecla Esc ou ao concluir.

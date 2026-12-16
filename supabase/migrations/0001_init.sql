@@ -106,13 +106,15 @@ create trigger trg_touch_kpis before update on public.kpis for each row execute 
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  -- Papel e empresa vêm de app_metadata (só o servidor grava). Nunca de
+  -- user_metadata, que qualquer pessoa preenche ao se cadastrar.
   insert into public.profiles (id, email, full_name, role, organization_id)
   values (
     new.id,
     new.email,
-    coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)),
-    coalesce(nullif(new.raw_user_meta_data->>'role', ''), 'cliente'),
-    nullif(new.raw_user_meta_data->>'organization_id', '')::uuid
+    coalesce(nullif(new.raw_user_meta_data->>'full_name', ''), split_part(new.email, '@', 1)),
+    case when new.raw_app_meta_data->>'role' in ('admin', 'consultor', 'cliente') then new.raw_app_meta_data->>'role' else 'cliente' end,
+    nullif(new.raw_app_meta_data->>'organization_id', '')::uuid
   )
   on conflict (id) do nothing;
   return new;

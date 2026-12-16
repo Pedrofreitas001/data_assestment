@@ -3,12 +3,23 @@ import { ArrowRight } from "lucide-react";
 import { useAuth } from "../context/auth";
 import { IS_DEMO } from "../lib/supabase";
 import { Field, MoulisMark, Spinner } from "../components/ui";
+import { formatCode } from "../model/accessCodes";
 
-type Mode = "password" | "magic" | "signup" | "reset";
+type Mode = "password" | "magic" | "code" | "reset";
+
+// Link enviado pela consultoria: /?codigo=K7QM2XPA abre direto o cadastro por código.
+const initialCode = (() => {
+  try {
+    return new URLSearchParams(location.search).get("codigo") || "";
+  } catch {
+    return "";
+  }
+})();
 
 export default function Login() {
-  const { signInPassword, signInMagic, signUp, resetPassword, enterDemo } = useAuth();
-  const [mode, setMode] = useState<Mode>("password");
+  const { signInPassword, signInMagic, joinWithCode, resetPassword, enterDemo } = useAuth();
+  const [mode, setMode] = useState<Mode>(initialCode ? "code" : "password");
+  const [code, setCode] = useState(initialCode ? formatCode(initialCode) : "");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -25,10 +36,7 @@ export default function Login() {
         await signInMagic(email);
         setMsg({ kind: "ok", text: "Enviamos um link de acesso para o seu e-mail." });
       }
-      if (mode === "signup") {
-        await signUp(email, password, name);
-        setMsg({ kind: "ok", text: "Conta criada. Confirme pelo e-mail e peça à consultoria para vincular sua empresa." });
-      }
+      if (mode === "code") await joinWithCode(code, name, email, password);
       if (mode === "reset") {
         await resetPassword(email);
         setMsg({ kind: "ok", text: "Se o e-mail existir, você receberá um link para redefinir a senha." });
@@ -40,7 +48,7 @@ export default function Login() {
     }
   }
 
-  const titles: Record<Mode, string> = { password: "Entrar", magic: "Entrar com link", signup: "Criar conta", reset: "Redefinir senha" };
+  const titles: Record<Mode, string> = { password: "Entrar", magic: "Entrar com link", code: "Criar meu acesso", reset: "Redefinir senha" };
 
   return (
     <div className="login">
@@ -84,19 +92,24 @@ export default function Login() {
           ) : (
             <form onSubmit={submit} className="stack" style={{ gap: 14 }}>
               <p className="muted" style={{ margin: 0 }}>
-                {mode === "signup" ? "Acesso de clientes é liberado pela consultoria após o cadastro." : "Use o e-mail cadastrado pela consultoria."}
+                {mode === "code" ? "Informe o código que a consultoria enviou. Você entra já vinculado(a) à sua empresa." : "Use o e-mail cadastrado pela consultoria."}
               </p>
-              {mode === "signup" && (
-                <Field label="Nome completo" htmlFor="name">
-                  <input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
-                </Field>
+              {mode === "code" && (
+                <>
+                  <Field label="Código de acesso" htmlFor="code">
+                    <input id="code" className="input login-code" value={code} onChange={(e) => setCode(formatCode(e.target.value).slice(0, 9))} required placeholder="XXXX-XXXX" autoComplete="off" autoCapitalize="characters" />
+                  </Field>
+                  <Field label="Seu nome" htmlFor="name">
+                    <input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} required autoComplete="name" />
+                  </Field>
+                </>
               )}
               <Field label="E-mail" htmlFor="email">
                 <input id="email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
               </Field>
-              {(mode === "password" || mode === "signup") && (
-                <Field label="Senha" htmlFor="pw" hint={mode === "signup" ? "Mínimo de 8 caracteres." : undefined}>
-                  <input id="pw" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === "signup" ? 8 : undefined} autoComplete={mode === "signup" ? "new-password" : "current-password"} />
+              {(mode === "password" || mode === "code") && (
+                <Field label={mode === "code" ? "Crie uma senha" : "Senha"} htmlFor="pw" hint={mode === "code" ? "Mínimo de 8 caracteres." : undefined}>
+                  <input id="pw" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === "code" ? 8 : undefined} autoComplete={mode === "code" ? "new-password" : "current-password"} />
                 </Field>
               )}
               {msg && <div className={`callout ${msg.kind === "err" ? "risk" : "soft"}`}>{msg.text}</div>}
@@ -119,9 +132,9 @@ export default function Login() {
                     Esqueci a senha
                   </button>
                 )}
-                {mode !== "signup" && (
-                  <button type="button" className="link-btn" onClick={() => setMode("signup")}>
-                    Criar conta
+                {mode !== "code" && (
+                  <button type="button" className="link-btn" onClick={() => setMode("code")}>
+                    Tenho um código de acesso
                   </button>
                 )}
               </div>

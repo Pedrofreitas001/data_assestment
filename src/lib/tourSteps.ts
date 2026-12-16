@@ -50,7 +50,7 @@ const PAGES: { match: (path: string) => boolean; steps: TourStep[] }[] = [
   {
     match: (p) => /^\/assessments\/[^/]+$/.test(p),
     steps: [
-      { sel: ".stepper", alt: ".step-select", title: "Seções do diagnóstico", text: "Contexto, as 8 capacidades, as áreas da empresa e a revisão final. Dá para ir e voltar à vontade — tudo é salvo sozinho." },
+      { sel: ".stepper", alt: ".step-select", title: "Duas partes", text: "Parte 1 · Visão geral: o contexto e 8 temas que valem para a empresa toda. Parte 2 · Áreas específicas: uma seção curta por área. Dá para ir e voltar — tudo é salvo sozinho." },
       { sel: '[data-tour="wiz-main"]', title: "Perguntas", text: "Escolha a opção que descreve a empresa hoje, não a ideal. “Não sei” também é resposta: vira um ponto a investigar." },
       { sel: ".q-foot", title: "Ajuda em cada pergunta", text: "“Explicar” chama o assistente; “Evidência” registra a prova (um relatório, quem faz e com que frequência)." },
       { sel: '[data-tour="wiz-conversa"]', title: "Responder conversando", text: "Prefere conversar? O assistente faz as perguntas em linguagem simples e marca as opções para você revisar." },
