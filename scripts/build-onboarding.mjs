@@ -81,7 +81,7 @@ const html = `<!doctype html>
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; }
-:root { --ink: #111; --ink2: #3a3a38; --ink3: #75756f; --line: #e4e4df; --soft: #f4f4f1; --blue: #2563eb; --blue-soft: #eef3ff; }
+:root { --ink: #141414; --ink2: #3d3d3a; --ink3: #7a7a74; --line: #e7e7e2; --soft: #f6f6f3; --blue: #2457d6; --blue-soft: #f0f4fe; --p1: #0f766e; --p1-soft: #edf6f4; }
 body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 10.4pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 h1, h2, h3, .disp { font-family: "Plus Jakarta Sans", Inter, sans-serif; letter-spacing: -0.02em; margin: 0; }
 p { margin: 0 0 2.5mm; }
@@ -105,36 +105,41 @@ li { margin-bottom: 1.2mm; }
 .chips { display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 10mm; }
 .chip { border: 1px solid #3a3a3e; border-radius: 99px; padding: 2mm 4.5mm; font-size: 9.5pt; color: #e8e8e4; }
 .chip b { color: #fff; }
-.chip.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chip.blue { background: #fff; border-color: #fff; color: #111; }
+.chip.blue b { color: #111; }
 .cover .foot { color: #77776f; position: static; }
 
 /* blocos */
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-.box { border: 1px solid var(--line); border-radius: 3.5mm; padding: 4mm 4.5mm; break-inside: avoid; }
+.box { border-top: 1.5px solid var(--ink); padding: 3mm 0 0; break-inside: avoid; }
 .box .t { font-weight: 700; font-size: 11pt; margin-bottom: 1.5mm; }
-.box.blue { background: var(--blue-soft); border-color: #cfdcff; }
-.box.dark { background: #0b0b0d; border-color: #0b0b0d; color: #fff; }
-.box.dark .muted { color: #a9a9a3; }
+.box.blue { background: var(--blue-soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; }
+.box.p1 { background: var(--p1-soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; }
+.box.p2 { background: var(--blue-soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; }
+.tag { font-size: 7.8pt; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.5mm; }
+.p1 .tag { color: var(--p1); } .p2 .tag { color: var(--blue); }
+.box.dark { background: var(--soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; color: var(--ink); }
+.box.dark .muted { color: var(--ink2); }
 .check { list-style: none; padding: 0; }
-.check li { display: flex; gap: 3mm; align-items: flex-start; padding: 2mm 0; border-bottom: 1px dashed var(--line); margin: 0; }
+.check li { display: flex; gap: 3mm; align-items: flex-start; padding: 1.3mm 0; margin: 0; }
 .check li:last-child { border-bottom: 0; }
-.check li::before { content: ""; flex-shrink: 0; width: 4.2mm; height: 4.2mm; border: 1.6px solid var(--ink); border-radius: 1mm; margin-top: .5mm; }
-.sec { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink3); margin: 7mm 0 3mm; padding-bottom: 2mm; border-bottom: 1px solid var(--line); }
+.check li::before { content: ""; flex-shrink: 0; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--blue); margin-top: 2mm; }
+.sec { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink3); margin: 8mm 0 3.5mm; }
 
 /* passos */
 .step { display: grid; grid-template-columns: 1fr 1.08fr; gap: 6mm; align-items: center; padding: 5mm 0; border-top: 1px solid var(--line); break-inside: avoid; }
 .step.big { grid-template-columns: 1fr 1.5fr; padding: 6mm 0; }
 .step:first-of-type { border-top: 0; padding-top: 1mm; }
-.num { display: inline-grid; place-items: center; width: 8.5mm; height: 8.5mm; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; font-family: "Plus Jakarta Sans"; font-size: 11pt; margin-bottom: 2.5mm; }
+.num { display: inline-grid; place-items: center; width: 7.5mm; height: 7.5mm; border-radius: 50%; border: 1.5px solid var(--blue); color: var(--blue); font-weight: 800; font-family: "Plus Jakarta Sans"; font-size: 11pt; margin-bottom: 2.5mm; }
 .step h3 { font-size: 14pt; margin-bottom: 2mm; }
 .step p, .step li { font-size: 9.6pt; color: var(--ink2); }
-.shot { width: 100%; overflow: hidden; border-radius: 2.5mm; border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.shot { width: 100%; overflow: hidden; border-radius: 2.5mm; border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.05); }
 .shot img { display: block; }
 
 /* quem responde */
-.who { display: inline-grid; place-items: center; width: 7mm; height: 7mm; border-radius: 50%; border: 1.6px solid var(--blue); color: var(--blue); font-weight: 800; font-size: 10pt; margin-bottom: 2mm; }
-.avoid3 > div { border-top: 2px solid #e5e5e0; padding-top: 2mm; }
+.who { font-family: "Plus Jakarta Sans"; color: var(--blue); font-weight: 800; font-size: 15pt; line-height: 1; margin-bottom: 2mm; }
+.avoid3 > div { border-top: 1.5px solid var(--ink); padding-top: 2.5mm; }
 .avoid3 b { display: block; margin-bottom: .5mm; }
 table.map { width: 100%; border-collapse: collapse; font-size: 9pt; }
 table.map th { text-align: left; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); padding: 1.5mm 2mm; border-bottom: 1.5px solid var(--ink); }
@@ -149,22 +154,23 @@ table.map td:first-child { width: 32%; }
 .hs .num { margin: 0; }
 .hs b { font-size: 11pt; }
 .hs p { margin: 1mm 0 0; }
-.msg { background: var(--soft); border-left: 3px solid var(--blue); border-radius: 0 3mm 3mm 0; padding: 4mm 5mm; font-size: 9.8pt; color: var(--ink2); }
+.msg { background: var(--soft); border-left: 2px solid var(--ink3); border-radius: 0 2mm 2mm 0; padding: 4mm 5mm; font-size: 9.8pt; color: var(--ink2); }
 .msg p { margin: 0 0 2mm; }
 .msg p:last-child { margin: 0; }
 .flow { display: grid; grid-template-columns: 1fr 6mm 1fr 6mm 1fr; align-items: stretch; gap: 2mm; margin-top: 6mm; }
-.fl { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; }
-.fl.blue { background: var(--blue-soft); border-color: #cfdcff; }
+.fl { border-top: 1.5px solid var(--ink); padding: 3mm 0 0; }
+.fl.blue { border-top-color: var(--blue); }
 .fl b { display: block; font-size: 11.5pt; }
 .fl p { margin: 1mm 0 0; }
-.flow .arrow { display: grid; place-items: center; color: var(--blue); font-weight: 800; font-size: 14pt; }
+.flow .arrow { display: grid; place-items: center; color: var(--ink3); font-size: 13pt; }
 .code { font-family: ui-monospace, Menlo, monospace; font-weight: 700; letter-spacing: .08em; background: #fff; border: 1px solid var(--line); border-radius: 1.5mm; padding: .3mm 1.5mm; color: var(--ink); white-space: nowrap; }
-.formshot { border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.07); }
+.formshot { border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; }
 .formshot img { display: block; width: 100%; }
 
 /* cronograma */
 .time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
-.time .box { padding: 3.5mm 4mm; }
+.time .box { padding: 2.5mm 0 3mm; border-top: 1.5px solid var(--line); background: none; border-radius: 0; }
+.time .box.blue { border-top: 1.5px solid var(--blue); }
 .time .w { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
 .time .t { font-size: 10.5pt; margin: 1mm 0; }
 .tip { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin-bottom: 3mm; }
@@ -177,15 +183,14 @@ table.map td:first-child { width: 32%; }
 <section class="pg cover">
   <div class="brand"><span class="mark"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M7 24V8l9 10 9-10v16" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>moulis</div>
   <div>
-    <div class="kick" style="color:#8fb0ff">Guia de início · leitura de 5 minutos</div>
+    <div class="kick" style="color:#9a9a94">Guia de início · leitura de 5 minutos</div>
     <h1>Diagnóstico de Maturidade de Dados</h1>
     <p class="lead">O passo a passo para a sua empresa usar o diagnóstico com autonomia: do primeiro acesso à priorização com a diretoria.</p>
     <div class="chips">
       <span class="chip blue">Acesse: <b>${APP}</b></span>
-      <span class="chip"><b>~40 min</b> de diagnóstico</span>
-      <span class="chip"><b>~30 min</b> de priorização</span>
-      <span class="chip">Uma pessoa responde · os outros só se precisar</span>
-      <span class="chip">Acesso por código · <b>1 minuto</b>, sem cadastro</span>
+      <span class="chip">~1 hora no total</span>
+      <span class="chip">Uma pessoa responde</span>
+      <span class="chip">Acesso por código em 1 minuto</span>
     </div>
   </div>
   <div class="foot"><span>Moulis Advisory</span><span>Piloto · empresas convidadas</span></div>
@@ -232,10 +237,10 @@ table.map td:first-child { width: 32%; }
   <p class="lead">São poucas perguntas — cerca de 4 por tema. Não é preciso mobilizar a empresa: <b>uma pessoa que conhece o negócio responde quase tudo</b> e chama alguém só nas perguntas que não souber.</p>
   <div class="sec">O que tem no diagnóstico</div>
   <div class="grid2">
-    <div class="box dark"><div class="w" style="color:#8fb0ff;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Parte 1 · Visão geral</div><div class="t" style="margin-top:1.5mm">Vale para a empresa toda</div><p class="small muted" style="margin:0">Contexto + 8 temas (estratégia, fontes, qualidade, governança, segurança…). <b style="color:#fff">~30 perguntas · ~25 min.</b></p></div>
-    <div class="box blue"><div class="w" style="color:var(--blue);font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;font-weight:700">Parte 2 · Áreas específicas</div><div class="t" style="margin-top:1.5mm">Uma seção curta por área marcada</div><p class="small" style="margin:0;color:var(--ink2)">Qualidade dos dados de cada área (comercial, financeiro…). <b>4 a 5 perguntas · ~5 min por área.</b></p></div>
+    <div class="box p1"><div class="tag">Parte 1 · Visão geral</div><div class="t">Vale para a empresa toda</div><p class="small" style="margin:0;color:var(--ink2)">Contexto e 8 temas: estratégia, fontes, qualidade, governança, segurança… <br/><b>~30 perguntas · ~25 min</b></p></div>
+    <div class="box p2"><div class="tag">Parte 2 · Áreas específicas</div><div class="t">Uma seção curta por área</div><p class="small" style="margin:0;color:var(--ink2)">Qualidade dos dados de cada área marcada (comercial, financeiro…). <br/><b>4 a 5 perguntas · ~5 min por área</b></p></div>
   </div>
-  <p class="small muted" style="margin-top:2mm">No app, as duas partes aparecem separadas no menu à esquerda e cada tela mostra um selo: <b style="color:var(--ink)">Parte 1 · Visão geral</b> ou <b style="color:var(--blue)">Parte 2 · Área específica</b>.</p>
+  <p class="small muted" style="margin-top:2mm">No app, as duas partes aparecem separadas no menu à esquerda e cada tela mostra um selo com a cor da parte.</p>
 
   <div class="sec">O modelo leve: 1 + poucos</div>
   <div class="grid3">
@@ -245,16 +250,7 @@ table.map td:first-child { width: 32%; }
   </div>
 
   <div class="sec">Quem é o responsável ideal</div>
-  <div class="grid2">
-    <p style="margin:0">Alguém que <b>vive os processos</b>, <b>entende os números</b> e sabe <b>como eles são consolidados</b> — por exemplo, o controller, o gerente de planejamento, o gerente geral ou um analista sênior de BI. Não precisa ser de TI nem saber tudo.</p>
-    <div class="box">
-      <ul class="check" style="margin:0">
-        <li><span>Conhece o negócio além da própria área.</span></li>
-        <li><span>Sabe de onde vêm os números que a diretoria vê.</span></li>
-        <li><span>Tem cerca de 1 hora nas próximas duas semanas.</span></li>
-      </ul>
-    </div>
-  </div>
+  <p style="max-width:150mm">Alguém que <b>vive os processos</b>, <b>entende os números</b> e sabe <b>como eles são consolidados</b> — o controller, o gerente de planejamento, o gerente geral ou um analista sênior de BI. Não precisa ser de TI nem saber tudo; precisa conhecer o negócio além da própria área e ter cerca de 1 hora nas próximas duas semanas.</p>
   <div class="foot"><span>Moulis · Guia de início</span><span>3</span></div>
 </section>
 
@@ -301,13 +297,7 @@ table.map td:first-child { width: 32%; }
 
   <div class="box blue" style="margin-top:5mm;display:grid;grid-template-columns:1fr auto;gap:5mm;align-items:center">
     <div><b>Chamar alguém custa 1 minuto.</b> <span style="color:var(--ink2)">Mande o mesmo link com o código de acesso da empresa (página 4): a pessoa cria a senha, cai direto no diagnóstico e responde só as perguntas marcadas — ao mesmo tempo que você, sem apagar nenhuma resposta.</span></div>
-    <span class="code" style="font-size:12pt">K7QM-2XPA</span>
-  </div>
-  <div class="sec">Quem chamar, se precisar</div>
-  <div class="grid3 avoid3">
-    <div><b>Quem vive o processo.</b> <span class="muted small">Sabe as regras e as exceções do dia a dia.</span></div>
-    <div><b>Quem consolida os números.</b> <span class="muted small">Sabe de onde vem cada dado e o que é ajustado à mão.</span></div>
-    <div><b>Evite só a TI ou só a diretoria.</b> <span class="muted small">Uma conhece os sistemas; a outra tende ao otimismo.</span></div>
+    <span class="code" style="font-size:11pt">K7QM-2XPA</span>
   </div>
   <div class="sec">Mensagem pronta (só se chamar alguém)</div>
   <div class="msg">
