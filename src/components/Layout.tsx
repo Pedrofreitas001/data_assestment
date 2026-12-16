@@ -11,7 +11,7 @@ import Tour from "./Tour";
 import ErrorBoundary from "./ErrorBoundary";
 import { useCopilot } from "../context/copilot";
 
-const ROLE_LABEL = { admin: "Gestora · admin", consultor: "Consultor", cliente: "Cliente" } as const;
+const ROLE_LABEL = { admin: "Admin", consultor: "Consultor", cliente: "Cliente" } as const;
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { profile, isStaff, signOut } = useAuth();
@@ -55,7 +55,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       )}
       {isStaff && (
         <NavLink to="/admin">
-          <Briefcase size={17} /> Clientes
+          <Briefcase size={17} /> Admin · Clientes
         </NavLink>
       )}
     </nav>

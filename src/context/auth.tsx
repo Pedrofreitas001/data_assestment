@@ -8,6 +8,8 @@ interface AuthState {
   loading: boolean;
   session: Session | null;
   profile: Profile | null;
+  /** Erro ao ler o perfil no banco (o app não rebaixa o papel por causa disso). */
+  profileError: string | null;
   isStaff: boolean;
   isAdmin: boolean;
   signInPassword: (email: string, password: string) => Promise<void>;
@@ -44,13 +46,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [profileError, setProfileError] = useState<string | null>(null);
 
   async function loadProfile(s: Session | null) {
-    if (!s || !supabase) return setProfile(null);
-    const { data } = await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle();
-    setProfile(
-      (data as Profile) ?? { id: s.user.id, email: s.user.email || "", full_name: null, role: "cliente", organization_id: null },
-    );
+    if (!s || !supabase) {
+      setProfileError(null);
+      return setProfile(null);
+    }
+    let res = await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle();
+    if (res.error) {
+      // Falha passageira (rede, token renovando): tenta de novo antes de desistir.
+      await new Promise((r) => setTimeout(r, 800));
+      res = await supabase.from("profiles").select("*").eq("id", s.user.id).maybeSingle();
+    }
+    if (res.error) {
+      console.warn("[auth] perfil não carregado:", res.error.message);
+      setProfileError(res.error.message);
+      // Mantém o perfil já carregado do mesmo usuário em vez de rebaixar para cliente.
+      setProfile((prev) => (prev && prev.id === s.user.id ? prev : { id: s.user.id, email: s.user.email || "", full_name: null, role: "cliente", organization_id: null }));
+      return;
+    }
+    setProfileError(res.data ? null : "Perfil não encontrado na tabela profiles.");
+    setProfile((res.data as Profile) ?? { id: s.user.id, email: s.user.email || "", full_name: null, role: "cliente", organization_id: null });
   }
 
   useEffect(() => {
@@ -68,9 +85,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await loadProfile(data.session);
       setLoading(false);
     });
-    const { data: sub } = supabase!.auth.onAuthStateChange((_e, s) => {
+    const { data: sub } = supabase!.auth.onAuthStateChange((event, s) => {
       setSession(s);
-      loadProfile(s);
+      // Renovação de token não muda o perfil. Fora do callback (setTimeout) para não travar o cliente do Supabase.
+      if (event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION") return;
+      setTimeout(() => loadProfile(s), 0);
     });
     return () => sub.subscription.unsubscribe();
   }, []);
@@ -80,6 +99,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     session,
     profile,
+    profileError,
     isStaff: role === "admin" || role === "consultor",
     isAdmin: role === "admin",
     async signInPassword(email, password) {
