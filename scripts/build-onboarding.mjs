@@ -91,8 +91,8 @@ li { margin-bottom: 1.2mm; }
 .pg:last-child { break-after: auto; }
 .foot { position: absolute; left: 17mm; right: 17mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--ink3); }
 .kick { font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--blue); margin-bottom: 3mm; }
-.h1 { font-size: 26pt; line-height: 1.08; margin-bottom: 5mm; }
-.lead { font-size: 12pt; color: var(--ink2); line-height: 1.5; }
+.h1 { font-size: 26pt; line-height: 1.08; margin-bottom: 6mm; }
+.lead { font-size: 12pt; color: var(--ink2); line-height: 1.55; margin-bottom: 4mm; }
 .muted { color: var(--ink3); }
 .small { font-size: 9pt; }
 
@@ -110,22 +110,22 @@ li { margin-bottom: 1.2mm; }
 .cover .foot { color: #77776f; position: static; }
 
 /* blocos */
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
-.box { border-top: 1.5px solid var(--ink); padding: 3mm 0 0; break-inside: avoid; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.box { border: 1px solid var(--line); border-radius: 3.5mm; padding: 4.5mm 5mm; break-inside: avoid; }
 .box .t { font-weight: 700; font-size: 11pt; margin-bottom: 1.5mm; }
-.box.blue { background: var(--blue-soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; }
-.box.p1 { background: var(--p1-soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; }
-.box.p2 { background: var(--blue-soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; }
+.box.blue { background: var(--blue-soft); border-color: #d6e1fb; }
+.box.p1 { background: var(--p1-soft); border-color: #cfe6e0; }
+.box.p2 { background: var(--blue-soft); border-color: #d6e1fb; }
 .tag { font-size: 7.8pt; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.5mm; }
 .p1 .tag { color: var(--p1); } .p2 .tag { color: var(--blue); }
-.box.dark { background: var(--soft); border-top: 0; border-radius: 3mm; padding: 4mm 5mm; color: var(--ink); }
+.box.dark { background: var(--soft); border-color: var(--soft); color: var(--ink); }
 .box.dark .muted { color: var(--ink2); }
 .check { list-style: none; padding: 0; }
-.check li { display: flex; gap: 3mm; align-items: flex-start; padding: 1.3mm 0; margin: 0; }
+.check li { display: flex; gap: 3mm; align-items: flex-start; padding: 1.8mm 0; margin: 0; }
 .check li:last-child { border-bottom: 0; }
 .check li::before { content: ""; flex-shrink: 0; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--blue); margin-top: 2mm; }
-.sec { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink3); margin: 8mm 0 3.5mm; }
+.sec { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ink3); margin: 10mm 0 4.5mm; }
 
 /* passos */
 .step { display: grid; grid-template-columns: 1fr 1.08fr; gap: 6mm; align-items: center; padding: 5mm 0; border-top: 1px solid var(--line); break-inside: avoid; }
@@ -139,7 +139,7 @@ li { margin-bottom: 1.2mm; }
 
 /* quem responde */
 .who { font-family: "Plus Jakarta Sans"; color: var(--blue); font-weight: 800; font-size: 15pt; line-height: 1; margin-bottom: 2mm; }
-.avoid3 > div { border-top: 1.5px solid var(--ink); padding-top: 2.5mm; }
+.avoid3 > div { border: 1px solid var(--line); border-radius: 3.5mm; padding: 4mm; }
 .avoid3 b { display: block; margin-bottom: .5mm; }
 table.map { width: 100%; border-collapse: collapse; font-size: 9pt; }
 table.map th { text-align: left; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); padding: 1.5mm 2mm; border-bottom: 1.5px solid var(--ink); }
@@ -149,7 +149,7 @@ table.map td:first-child { width: 32%; }
 .area { border: 1px solid var(--line); border-radius: 2mm; padding: 1.6mm 2.4mm; }
 .area b { display: block; font-size: 8.3pt; line-height: 1.25; }
 .area span { font-size: 7.9pt; color: var(--ink3); line-height: 1.3; display: block; margin-top: .4mm; }
-.howto { display: grid; gap: 3.5mm; margin-top: 2mm; }
+.howto { display: grid; gap: 5.5mm; margin-top: 4mm; }
 .hs { display: grid; grid-template-columns: 11mm 1fr; align-items: start; }
 .hs .num { margin: 0; }
 .hs b { font-size: 11pt; }
@@ -158,8 +158,8 @@ table.map td:first-child { width: 32%; }
 .msg p { margin: 0 0 2mm; }
 .msg p:last-child { margin: 0; }
 .flow { display: grid; grid-template-columns: 1fr 6mm 1fr 6mm 1fr; align-items: stretch; gap: 2mm; margin-top: 6mm; }
-.fl { border-top: 1.5px solid var(--ink); padding: 3mm 0 0; }
-.fl.blue { border-top-color: var(--blue); }
+.fl { border: 1px solid var(--line); border-radius: 3.5mm; padding: 4.5mm; }
+.fl.blue { background: var(--blue-soft); border-color: #d6e1fb; }
 .fl b { display: block; font-size: 11.5pt; }
 .fl p { margin: 1mm 0 0; }
 .flow .arrow { display: grid; place-items: center; color: var(--ink3); font-size: 13pt; }
@@ -168,15 +168,14 @@ table.map td:first-child { width: 32%; }
 .formshot img { display: block; width: 100%; }
 
 /* cronograma */
-.time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
-.time .box { padding: 2.5mm 0 3mm; border-top: 1.5px solid var(--line); background: none; border-radius: 0; }
-.time .box.blue { border-top: 1.5px solid var(--blue); }
+.time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.time .box { padding: 3.5mm 4.5mm; }
 .time .w { font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
 .time .t { font-size: 10.5pt; margin: 1mm 0; }
-.tip { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin-bottom: 3mm; }
+.tip { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin-bottom: 4.5mm; }
 .tip i { font-style: normal; font-family: "Plus Jakarta Sans"; font-weight: 800; color: var(--blue); font-size: 13pt; line-height: 1.1; }
 .tip b { display: block; }
-.faq { padding: 2.6mm 0; border-top: 1px solid var(--line); }
+.faq { padding: 3.2mm 0; border-top: 1px solid var(--line); }
 .faq b { display: block; margin-bottom: .5mm; }
 </style></head><body>
 
