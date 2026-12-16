@@ -1,6 +1,7 @@
 import type { AssessmentContext } from "./framework";
 import type { ImpactMap } from "./impact";
 import type { StewardReview } from "./steward";
+import type { AccessCode } from "./accessCodes";
 
 export type Role = "admin" | "consultor" | "cliente";
 
@@ -139,7 +140,7 @@ export interface Priority {
   updated_at?: string;
 }
 
-export type TableName = "organizations" | "assessments" | "kpis" | "profiles" | "chat_threads" | "priorities" | "impact_maps" | "steward_reviews";
+export type TableName = "organizations" | "assessments" | "kpis" | "profiles" | "chat_threads" | "priorities" | "impact_maps" | "steward_reviews" | "access_codes";
 
 export interface TableRow {
   organizations: Organization;
@@ -150,4 +151,5 @@ export interface TableRow {
   priorities: Priority;
   impact_maps: ImpactMap;
   steward_reviews: StewardReview;
+  access_codes: AccessCode;
 }

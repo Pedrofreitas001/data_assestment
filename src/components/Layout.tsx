@@ -106,11 +106,13 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
 
         <div className="side-foot">
-          <div className="avatar">{initials(profile?.full_name || profile?.email)}</div>
-          <div className="side-user">
-            <div className="n">{profile?.full_name || profile?.email}</div>
-            <div className="r">{profile ? ROLE_LABEL[profile.role] : ""}</div>
-          </div>
+          <NavLink to="/conta" className="side-account" title="Minha conta: trocar a senha" onClick={() => setOpen(false)}>
+            <div className="avatar">{initials(profile?.full_name || profile?.email)}</div>
+            <div className="side-user">
+              <div className="n">{profile?.full_name || profile?.email}</div>
+              <div className="r">Minha conta{profile ? ` · ${ROLE_LABEL[profile.role]}` : ""}</div>
+            </div>
+          </NavLink>
           <button className="side-btn side-exit" title="Sair" aria-label="Sair da conta" onClick={() => signOut()}>
             <LogOut size={16} /> <span className="side-exit-label">Sair</span>
           </button>

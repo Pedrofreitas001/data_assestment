@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, CircleHelp, FileBarChart, Lock, MessageSquareText, Sparkles, TriangleAlert } from "lucide-react";
 import { store } from "../lib/store";
-import { saveAssessment } from "../lib/assessments";
+import { mergeAssessment, saveAssessment } from "../lib/assessments";
 import { callSkill } from "../lib/llm";
 import { assessmentForLlm } from "../lib/snapshot";
 import { useToast } from "../context/toast";
@@ -58,13 +58,20 @@ interface ReviewOutput {
   suggested_adjustments: { id: string; from: number; to: number; reason: string }[];
 }
 
+// O diagnóstico tem duas partes: o que vale para a empresa toda e o que é de cada área.
+const PART_INFO: Record<string, string> = {
+  "Parte 1 · Visão geral": "Vale para a empresa toda",
+  "Parte 2 · Áreas específicas": "Uma seção curta por área",
+  Fechamento: "",
+};
+
 const QUALITY_LABEL = Object.fromEntries(QUALITY_DIMS.map((q) => [q.key, q.label]));
 
 function buildSections(a: Assessment): Section[] {
   const seg = a.context?.segmento;
   const dims: Section[] = DIMENSIONS.map((d) => ({
     key: d.key,
-    group: "Capacidades",
+    group: "Parte 1 · Visão geral",
     title: d.title,
     code: d.code,
     desc: d.description,
@@ -82,7 +89,7 @@ function buildSections(a: Assessment): Section[] {
   }));
   const doms: Section[] = scopedDomains(a).map((d) => ({
     key: d.key,
-    group: "Qualidade por área",
+    group: "Parte 2 · Áreas específicas",
     title: d.title,
     desc: `${d.description} Fontes típicas: ${d.typicalSources.join(", ")}.`,
     kind: "questions",
@@ -98,7 +105,7 @@ function buildSections(a: Assessment): Section[] {
     })),
   }));
   return [
-    { key: "contexto", group: "Início", title: "Contexto da empresa", kind: "context" },
+    { key: "contexto", group: "Parte 1 · Visão geral", title: "Contexto da empresa", kind: "context" },
     ...dims,
     ...doms,
     { key: "revisao", group: "Fechamento", title: "Revisão e conclusão", kind: "review" },
@@ -118,10 +125,13 @@ export default function Wizard() {
   const [suggestions, setSuggestions] = useState<Record<string, Suggestion>>({});
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pending = useRef<Assessment | null>(null);
+  // Última versão conhecida do banco: base para salvar só o que esta pessoa mudou.
+  const base = useRef<Assessment | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     store.get("assessments", id!).then((row) => {
+      base.current = row;
       setA(row);
       setLoading(false);
     });
@@ -133,7 +143,20 @@ export default function Wizard() {
     pending.current = null;
     setSaveState("saving");
     try {
-      await saveAssessment(next);
+      // Outras pessoas podem estar respondendo outras seções: mescla com a versão atual.
+      let toSave = next;
+      const b = base.current;
+      if (b) {
+        const latest = await store.get("assessments", next.id).catch(() => null);
+        if (latest) toSave = mergeAssessment(b, next, latest);
+      }
+      await saveAssessment(toSave);
+      base.current = toSave;
+      // Sem edição nova no meio do caminho, a tela passa a mostrar também o que os colegas responderam.
+      if (!pending.current && aRef.current === next) {
+        aRef.current = toSave;
+        setA(toSave);
+      }
       setSaveState("saved");
     } catch (e) {
       setSaveState("error");
@@ -398,7 +421,13 @@ export default function Wizard() {
         <nav className="stepper" aria-label="Seções do diagnóstico">
           {sections.map((s, i) => {
             const p = sectionProgress(s);
-            const header = s.group !== lastGroup ? <div className="stepper-group">{s.group}</div> : null;
+            const header =
+              s.group !== lastGroup ? (
+                <div className="stepper-group">
+                  <b>{s.group}</b>
+                  {PART_INFO[s.group] && <span>{PART_INFO[s.group]}</span>}
+                </div>
+              ) : null;
             lastGroup = s.group;
             const answered = s.kind === "questions" ? s.items.filter((q) => isAnswered(a.answers[q.id])).length : null;
             return (
@@ -450,7 +479,7 @@ export default function Wizard() {
                 copilot.nudge({
                   id: `unknown-${q.id}`,
                   urgent: true,
-                  text: "Tudo bem — vira **ponto a investigar**. Quer saber a quem perguntar?",
+                  text: "Tudo bem — anote quem saberia e siga em frente. Na **Revisão**, os “Não sei” aparecem numa lista para confirmar. Quer saber a quem perguntar?",
                   actions: [{ type: "ask", label: "Como descubro isso?", payload: `Como descubro a resposta para: "${q.prompt}"? A quem devo perguntar na empresa e que evidência pedir?` }],
                 })
               }
@@ -576,6 +605,7 @@ function ContextStep({ a, setCtx, update }: { a: Assessment; setCtx: (p: Partial
   return (
     <>
       <div className="section-hero">
+        <span className="part-badge geral">Parte 1 · Visão geral — vale para a empresa toda</span>
         <span className="code">Etapa inicial</span>
         <h2>Contexto da empresa</h2>
         <p>Algumas informações rápidas. Elas ajustam os exemplos das perguntas, as áreas avaliadas e o tamanho do plano de ação.</p>
@@ -743,7 +773,12 @@ function QuestionsStep({
   return (
     <>
       <div className="section-hero">
-        <span className="code">{section.code ? `Capacidade ${section.code.slice(1)} de ${DIMENSIONS.length}` : "Qualidade dos dados · área avaliada"}</span>
+        {section.code ? (
+          <span className="part-badge geral">Parte 1 · Visão geral — vale para a empresa toda</span>
+        ) : (
+          <span className="part-badge area">Parte 2 · Área específica — responda só sobre esta área</span>
+        )}
+        <span className="code">{section.code ? `Capacidade ${section.code.slice(1)} de ${DIMENSIONS.length}` : "Qualidade dos dados da área"}</span>
         <h2>{section.title}</h2>
         <p>{section.desc}</p>
       </div>
@@ -837,7 +872,10 @@ function QuestionsStep({
             <div className="q-foot">
               <button className={`unknown-btn ${v === UNKNOWN ? "on" : ""}`} onClick={() => {
                   setAnswer(q.id, v === UNKNOWN ? undefined : UNKNOWN);
-                  if (v !== UNKNOWN) onUnknown(q);
+                  if (v !== UNKNOWN) {
+                    onUnknown(q);
+                    setOpenEvidence((o) => ({ ...o, [q.id]: true }));
+                  }
                 }}>
                 <CircleHelp size={12} style={{ verticalAlign: -2, marginRight: 4 }} />
                 Não sei
@@ -867,7 +905,7 @@ function QuestionsStep({
                   style={{ minHeight: 56, fontSize: 13 }}
                   value={ev}
                   onChange={(e) => setEvidence(q.id, e.target.value)}
-                  placeholder="O que comprova a resposta? (relatório, conciliação, print, quem faz e com que frequência)"
+                  placeholder={v === UNKNOWN ? "Quem saberia responder? Ex.: confirmar com o RH / com a Ana do financeiro" : "O que comprova a resposta? (relatório, conciliação, print, quem faz e com que frequência)"}
                 />
               </div>
             )}
@@ -1033,6 +1071,33 @@ function ReviewStep({
           </div>
         )}
       </div>
+
+      {blind.length > 0 && (
+        <div className="card" style={{ marginBottom: 16 }}>
+          <div className="card-head">
+            <div>
+              <h3 className="card-title">Para confirmar com alguém</h3>
+              <p className="card-sub">Respostas “Não sei” e a anotação de quem saberia. Uma conversa rápida resolve — ou deixe como está: vira ponto a investigar no plano.</p>
+            </div>
+          </div>
+          <div className="card-body">
+            {blind.map(({ sec, q }) => {
+              const note = (a.evidence?.[q.id] || "").trim();
+              return (
+                <button key={q.id} className="link-btn confirm-row" onClick={() => goTo(q.id)}>
+                  <span className="muted confirm-sec">{sec.title}</span>
+                  <span className="grow">
+                    {q.prompt}
+                    <span className={`xs ${note ? "" : "muted"}`} style={{ display: "block", marginTop: 2 }}>
+                      {note ? `Anotação: ${note}` : "Sem anotação — vale escrever quem saberia responder."}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {unanswered.length > 0 && (
         <div className="card" style={{ marginBottom: 16 }}>

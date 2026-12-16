@@ -33,7 +33,18 @@ export async function POST(request: Request) {
   const role = ["admin", "consultor", "cliente"].includes(body.role || "") ? body.role : "cliente";
   if (role === "cliente" && !body.organization_id) return json(400, { error: "Usuário cliente precisa de uma empresa vinculada." });
 
-  const meta = { full_name: body.full_name || "", role, organization_id: body.organization_id || "" };
+  // Papel e empresa vão em app_metadata (só o servidor grava) e direto no perfil.
+  // Nunca em user_metadata: esse campo qualquer pessoa preenche ao se cadastrar.
+  const meta = { full_name: body.full_name || "" };
+  const app = { role, organization_id: body.organization_id || null };
+  const setProfile = async (userId: string) => {
+    await fetch(`${url}/auth/v1/admin/users/${userId}`, { method: "PUT", headers: svc, body: JSON.stringify({ app_metadata: app }) });
+    await fetch(`${url}/rest/v1/profiles?id=eq.${userId}`, {
+      method: "PATCH",
+      headers: { ...svc, Prefer: "return=minimal" },
+      body: JSON.stringify({ role, organization_id: app.organization_id, ...(meta.full_name ? { full_name: meta.full_name } : {}) }),
+    });
+  };
 
   // Com senha provisória: cria o usuário já confirmado, sem depender de e-mail.
   if (body.password) {
@@ -41,13 +52,14 @@ export async function POST(request: Request) {
     const cr = await fetch(`${url}/auth/v1/admin/users`, {
       method: "POST",
       headers: svc,
-      body: JSON.stringify({ email, password: body.password, email_confirm: true, user_metadata: meta }),
+      body: JSON.stringify({ email, password: body.password, email_confirm: true, user_metadata: meta, app_metadata: app }),
     });
     const out = (await cr.json().catch(() => ({}))) as { id?: string; msg?: string; message?: string; error_description?: string };
     if (!cr.ok) {
       const msg = out.msg || out.message || out.error_description || "Falha ao criar usuário.";
       return json(cr.status, { error: /already/i.test(msg) ? "Este e-mail já tem cadastro. Ajuste o papel e a empresa na lista de usuários." : msg });
     }
+    if (out.id) await setProfile(out.id);
     return json(200, { ok: true, user_id: out.id, mode: "password" });
   }
 
@@ -63,5 +75,6 @@ export async function POST(request: Request) {
     if (inv.status === 429 || /rate limit/i.test(msg)) return json(429, { error: "Limite de envio de e-mails do Supabase atingido. Use a opção de senha provisória ou configure um SMTP próprio." });
     return json(inv.status, { error: /already/i.test(msg) ? "Este e-mail já tem cadastro. Ajuste o papel e a empresa na lista de usuários." : msg });
   }
+  if (out.id) await setProfile(out.id);
   return json(200, { ok: true, user_id: out.id });
 }

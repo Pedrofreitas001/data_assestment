@@ -94,7 +94,7 @@ function ensureSeed() {
   try {
     if (localStorage.getItem("moulis:v2:seeded")) {
       // Tabelas criadas depois do primeiro acesso recebem os dados de exemplo uma vez.
-      const missing = (["impact_maps", "steward_reviews"] as TableName[]).filter((t) => localStorage.getItem(KEY(t)) === null);
+      const missing = (["impact_maps", "steward_reviews", "access_codes"] as TableName[]).filter((t) => localStorage.getItem(KEY(t)) === null);
       if (missing.length) {
         const seed = demoSeed();
         missing.forEach((t) => write(t, seed[t] as unknown[]));
